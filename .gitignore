@@ -1,6 +1,7 @@
 # private notes and correspondence (not part of the public study)
 SEMINAR_PLAN.md
 EMAIL_TO_PROFESSOR.md
+WALKTHROUGH.md
 # staging copy of server results (merged into experiments/results)
 experiments/results-remote/
 # isolated toolchain, caches, Claude Code config
