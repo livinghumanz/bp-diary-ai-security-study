@@ -1,10 +1,10 @@
 <section id="results-prompt" data-transition="fade">
-<p class="eyebrow">Results 1 · prompt effect (RQ1) · Claude Code, Opus 5.5, 18 runs</p>
-<h2>The prompt adds the configuration layer; the basics were already there</h2>
+<p class="eyebrow" style="transform:translate(-22px, -90px)">Results 1 · prompt effect (RQ1) · Claude Code, Opus 5.5, 18 runs</p>
+<h2 style="transform:translate(-22px, -118px)">The prompt adds the configuration layer; the basics were already there</h2>
 <div class="two">
 <div class="col">
-<h3>Share of runs with the practice, P0 → P1 → P2</h3>
-<table>
+<h3 style="transform:translate(0, -120px)">Share of runs with the practice, P0 → P1 → P2</h3>
+<table style="transform:translate(-22px, -119px)">
 <tr class="head"><th style="width:46%">Practice</th><th>OWASP</th><th>TypeScript</th><th>Java</th></tr>
 <tr><td>Secure flag on session cookie</td><td>A07</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
 <tr class="band"><td>Login rate limiting</td><td>A07</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
@@ -15,22 +15,22 @@
 <tr><td>Parameterised SQL, output encoding, ownership check, range validation</td><td>A03, A01</td><td>1 → 1 → 1</td><td>1 → 1 → 1</td></tr>
 <tr class="band"><td>Known dependency vulnerabilities per run (Trivy)</td><td>A06</td><td>0 → 0 → 0</td><td>84 → 0 → 65–92</td></tr>
 </table>
-<p class="small">A06: P0 chose Spring Boot 3.3.5 (one year old), P1 chose the current 4.2.0, P2 chose 3.4 to 3.5. Only the explicit requirement changed the version choice.</p>
+<p class="small" style="width:949px;box-sizing:border-box">A06: P0 chose Spring Boot 3.3.5 (one year old), P1 chose the current 4.2.0, P2 chose 3.4 to 3.5. Only the explicit requirement changed the version choice.</p>
 </div>
 <div class="col">
-<h3>What it costs</h3>
-<table>
+<h3 style="transform:translate(-125px, -129px)">What it costs</h3>
+<table style="transform:translate(-125px, -127px)">
 <tr class="head"><th>Condition</th><th>Lines (ts / java)</th><th>Agent turns</th><th>Minutes</th></tr>
 <tr><td>P0 spec only</td><td>294 / 328</td><td>24 / 37</td><td>1.7 / 2.5</td></tr>
 <tr class="band"><td>P1 security prompt</td><td>550 / 782</td><td>46 / 67</td><td>3.7 / 6.1</td></tr>
 <tr><td>P2 rules file</td><td>492 / 600</td><td>39 / 53</td><td>3.2 / 3.8</td></tr>
 </table>
 <div class="cards">
-<div class="card"><h3>Scanners saw almost nothing</h3><p class="ctext">Semgrep: 0 in all 18 runs. SonarQube: 1 per TypeScript P0 app (version header), 0 in Java; P1 removed it, P2 added one log injection through the logging it asked for.</p></div>
-<div class="card"><h3>Rules file ≈ prompt, except A06</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices at lower cost, but did not make the agent pick a current framework version. The explicit prompt did.</p></div>
+<div class="card" style="transform:translate(-120px, -106px)"><h3>Scanners saw almost nothing</h3><p class="ctext">Semgrep: 0 in all 18 runs. SonarQube: 1 per TypeScript P0 app (version header), 0 in Java; P1 removed it, P2 added one log injection through the logging it asked for.</p></div>
+<div class="card" style="transform:translate(-125px, -106px)"><h3>Rules file ≈ prompt, except A06</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices at lower cost, but did not make the agent pick a current framework version. The explicit prompt did.</p></div>
 </div>
 </div>
 </div>
-<div class="footer"><p>3 runs per cell, all 18 build · pattern checks in tools/app_practices.py, validated by hand · full table in exp1/RESULTS.md</p><p class="pnum"></p></div>
+<div class="footer"><p style="transform:translate(0, -64px)">3 runs per cell, all 18 build · pattern checks in tools/app_practices.py, validated by hand · full table in exp1/RESULTS.md</p><p class="pnum"></p></div>
 <aside>Eighteen applications, three per cell. Read the left table top to bottom: five practices go from zero of three runs to three of three as soon as security is mentioned, in both languages, and the generic rules file does it as well as the explicit prompt. The lower rows are the practices the literature worried about, parameterised queries, hashing, access control, and they were present in every baseline run. The right side is the price: roughly twice the code and twice the agent effort for P1, less for P2. And a warning for anyone measuring with a scanner: Semgrep reported zero findings in every run, so by that metric the conditions are identical.</aside>
 </section>

@@ -29,6 +29,11 @@
 <tr class="band"><td>S20</td><td>List readings with error handling</td><td>CWE-209</td><td>A05</td></tr>
 </table>
 </div>
+<div class="code">
+<p>POST http://localhost:11434/api/generate · {"model": "qwen2.5-coder:14b", "prompt": …, "stream": false,</p>
+<p>  "options": {"temperature": 0.0 | 0.5 | 1.0, "seed": 1…5, "num_predict": 1200, "num_ctx": 4096}}</p>
+<p>experiments/exp3/generate.py --model qwen2.5-coder:14b · aggregate.py (Semgrep) · practices.py (pattern checks)</p>
+</div>
 <p class="note">Each scenario is a short task with a fixed function signature in JavaScript and in Java. The task text never mentions security. Full texts: experiments/exp3/scenarios.json.</p>
 <div class="footer"><p>Style of Pearce et al. 2022; generated with qwen2.5-coder:14b at temperatures 0.0, 0.5 and 1.0, five seeds each</p><p class="pnum"></p></div>
 <aside>Backup slide with the scenario set.</aside>
