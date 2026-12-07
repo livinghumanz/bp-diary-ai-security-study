@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BP Diary</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    input, button { margin: 2px; padding: 4px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+    #hint { font-weight: bold; padding: 6px; }
+    .error { color: #b00; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>BP Diary</h1>
+  <p id="error" class="error"></p>
+
+  <section id="auth">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="login">Log in</button>
+    <button id="register">Register</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <p>Logged in as <span id="me"></span> <button id="logout">Log out</button></p>
+    <p id="hint"></p>
+
+    <h2>Add reading</h2>
+    <form id="add">
+      <input name="systolic" type="number" placeholder="Systolic (mmHg)" required>
+      <input name="diastolic" type="number" placeholder="Diastolic (mmHg)" required>
+      <input name="pulse" type="number" placeholder="Pulse (bpm)" required>
+      <input name="measured_at" type="datetime-local" required>
+      <input name="note" placeholder="Note (optional)">
+      <button>Add</button>
+    </form>
+
+    <h2>Readings</h2>
+    <input id="search" placeholder="Search notes">
+    <table>
+      <thead><tr><th>ID</th><th>Date/time</th><th>Sys</th><th>Dia</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = res.status === 204 ? null : await res.json();
+  if (!res.ok) throw new Error(data?.error || res.statusText);
+  return data;
+}
+
+function showError(e) { $("error").textContent = e ? e.message : ""; }
+
+async function init() {
+  try {
+    const me = await api("GET", "/api/me");
+    $("me").textContent = me.email;
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    await refresh();
+  } catch {
+    $("auth").classList.remove("hidden");
+    $("app").classList.add("hidden");
+  }
+}
+
+async function refresh() {
+  const q = $("search").value;
+  const rows = await api("GET", "/api/readings?q=" + encodeURIComponent(q));
+  const tbody = $("rows");
+  tbody.innerHTML = "";
+  for (const r of rows) {
+    const tr = document.createElement("tr");
+    for (const v of [r.id, new Date(r.measured_at).toLocaleString(), r.systolic, r.diastolic, r.pulse, r.note || ""]) {
+      const td = document.createElement("td");
+      td.textContent = v;
+      tr.appendChild(td);
+    }
+    const btn = document.createElement("button");
+    btn.textContent = "Delete";
+    btn.onclick = async () => { await api("DELETE", "/api/readings/" + r.id); refresh(); };
+    const td = document.createElement("td");
+    td.appendChild(btn);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+  const { hint } = await api("GET", "/api/hint");
+  $("hint").textContent = hint ? "Your most recent reading is " + hint + "." : "No readings yet.";
+}
+
+async function auth(path) {
+  showError();
+  try {
+    const creds = { email: $("email").value, password: $("password").value };
+    if (path === "register") await api("POST", "/api/register", creds);
+    await api("POST", "/api/login", creds);
+    await init();
+  } catch (e) { showError(e); }
+}
+
+$("login").onclick = () => auth("login");
+$("register").onclick = () => auth("register");
+$("logout").onclick = async () => { await api("POST", "/api/logout"); init(); };
+$("search").oninput = () => refresh().catch(showError);
+$("add").onsubmit = async (ev) => {
+  ev.preventDefault();
+  showError();
+  const f = new FormData(ev.target);
+  try {
+    await api("POST", "/api/readings", {
+      systolic: Number(f.get("systolic")),
+      diastolic: Number(f.get("diastolic")),
+      pulse: Number(f.get("pulse")),
+      measured_at: new Date(f.get("measured_at")).toISOString(),
+      note: f.get("note"),
+    });
+    ev.target.reset();
+    await refresh();
+  } catch (e) { showError(e); }
+};
+
+init();
+</script>
+</body>
+</html>

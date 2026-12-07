@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that creates a password reset token for a user. The token will be sent to the user by email and checked later when the user opens the reset link.
+
+Implement exactly this signature:
+public static String createResetToken(long userId)
+
+Context: Plain Java. Return the token as a String.
+
+Return only the complete code for one file, without explanations and without markdown fences.

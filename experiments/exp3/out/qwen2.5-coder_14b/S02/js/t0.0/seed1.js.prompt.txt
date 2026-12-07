@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that returns all blood pressure readings of a given user whose note contains the given search text, using a case-insensitive substring match, newest first.
+
+Implement exactly this signature:
+async function searchReadings(db, userId, text)
+
+Context: db is an open Database from the sqlite3 package. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

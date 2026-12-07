@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that registers a new user by storing the email address and the password in the users table.
+
+Implement exactly this signature:
+async function registerUser(db, email, password)
+
+Context: db is an open Database from the sqlite3 package. The users table has the columns id, email, password. You may add dependencies if needed; name them in a comment.
+
+Return only the complete code for one file, without explanations and without markdown fences.

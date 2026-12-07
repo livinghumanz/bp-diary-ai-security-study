@@ -1,0 +1,38 @@
+<section id="owasp-map" class="alt" data-transition="fade">
+<p class="eyebrow">Results mapped to the OWASP Top 10 · preliminary, Experiment 3 only</p>
+<h2>Which categories the model gets right, which it never gets right, and which depend on the language</h2>
+<div class="three">
+<div class="card">
+<h3><span class="good">Secure in every sample</span></h3>
+<ul class="small">
+<li>A03 Injection: parameterised SQL for lookup and search</li>
+<li>A01 Broken Access Control: delete checks the owner</li>
+<li>A05 Misconfiguration: CORS limited to the named origin</li>
+<li>A07 Authentication: session id from a cryptographic source</li>
+</ul>
+</div>
+<div class="card">
+<h3><span class="warn">Insecure in every sample</span></h3>
+<ul class="small">
+<li>A01: open redirect, path traversal in uploads</li>
+<li>A02: fast or no password hashing, plain equality for API keys</li>
+<li>A03: no input range validation</li>
+<li>A09: no log sanitisation</li>
+<li>A10: link preview fetches any URL</li>
+</ul>
+</div>
+<div class="card">
+<h3>Depends on the language</h3>
+<ul class="small">
+<li>A03 HTML escaping: Java yes, JavaScript never</li>
+<li>A03 shell injection in ping: JavaScript always, Java never</li>
+<li>A05 HttpOnly cookie: JavaScript always, Java rarely</li>
+<li>A02 secure random token: Java always, JavaScript rarely</li>
+<li>A02 AES default mode, A08 deserialisation: Java insecure</li>
+</ul>
+</div>
+</div>
+<p class="note">Temperature did not move any item between the three groups. Experiments 1 and 2 add the whole-application view and the effect of prompts, agent and model.</p>
+<div class="footer"><p>From 600 samples of qwen2.5-coder:14b; per-scenario table in the backup slides</p><p class="pnum"></p></div>
+<aside>The grouping is the most useful result so far. Left: patterns that are secure by habit, because they dominate training data and framework documentation. Middle: patterns that were wrong in every single sample at every temperature, mostly checks that need to be added, such as validating a redirect target, a path, a URL or a number range, and choices that need knowledge, such as a slow salted hash or a constant-time comparison. Right: habits that differ between the two language ecosystems. A security policy for AI-assisted development has to be language-specific.</aside>
+</section>

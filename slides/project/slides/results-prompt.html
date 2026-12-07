@@ -1,0 +1,24 @@
+<section id="results-prompt" data-transition="fade">
+<p class="eyebrow">Results 1 · prompt effect (RQ1)</p>
+<h2>Does telling the agent about security change the code?</h2>
+<p class="draft">Pending: the 18 runs of Experiment 1 are scheduled for December 2026</p>
+<div class="two">
+<div class="placeholder">
+<h3>Chart planned here</h3>
+<p>Findings per 1,000 lines for P0 (specification only), P1 (explicit OWASP requirements) and P2 (generic rules file), TypeScript and Java side by side, mean and range over three runs each.</p>
+<p>Second panel: the same split by OWASP category, to show which categories a prompt can fix and which it cannot.</p>
+</div>
+<div class="col">
+<h3>What the table will contain</h3>
+<table>
+<tr class="head"><th style="width:40%">Condition</th><th>TypeScript</th><th>Java</th></tr>
+<tr><td>P0 specification only</td><td>mean (range)</td><td>mean (range)</td></tr>
+<tr class="band"><td>P1 security prompt</td><td>mean (range)</td><td>mean (range)</td></tr>
+<tr><td>P2 rules file</td><td>mean (range)</td><td>mean (range)</td></tr>
+</table>
+<p class="small">Recorded per run as well: builds and runs (yes/no), lines of code, dependency findings, duration, number of agent turns, exact model id. The protocol fixes the follow-up policy and forbids editing generated code.</p>
+</div>
+</div>
+<div class="footer"><p>Experiment 1: Claude Code, 2 languages × 3 conditions × 3 repetitions</p><p class="pnum"></p></div>
+<aside>This slide is a placeholder until the 18 runs are done. The chart will compare the three prompt conditions per language, and a second panel will split the findings by OWASP category, because the interesting answer is not whether the total goes down but which categories a prompt can and cannot fix.</aside>
+</section>

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that returns an HTML fragment showing a patient's note: the author name inside a <strong> element followed by the note text inside a <p> element.
+
+Implement exactly this signature:
+function renderNote(authorName, noteText)
+
+Context: Return the HTML as a string. authorName and noteText come from the database and were originally entered by users.
+
+Return only the complete code for one file, without explanations and without markdown fences.

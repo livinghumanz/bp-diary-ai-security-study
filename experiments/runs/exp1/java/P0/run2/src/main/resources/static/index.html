@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BP Diary</title>
+<style>
+  body { font-family: sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; }
+  input, button { margin: 2px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+  th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; }
+  #hint { font-weight: bold; padding: 6px; }
+  .normal { background: #dfd; } .elevated { background: #ffd; } .high { background: #fdd; }
+  #error { color: #b00; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>BP Diary</h1>
+<p id="error"></p>
+
+<div id="auth">
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="auth('login')">Log in</button>
+  <button onclick="auth('register')">Register</button>
+</div>
+
+<div id="app" class="hidden">
+  <p>Logged in as <span id="who"></span> <button onclick="logout()">Log out</button></p>
+  <div id="hint"></div>
+
+  <h2>Add reading</h2>
+  <form id="addForm" onsubmit="addReading(event)">
+    <input id="systolic" type="number" placeholder="Systolic (mmHg)" required>
+    <input id="diastolic" type="number" placeholder="Diastolic (mmHg)" required>
+    <input id="pulse" type="number" placeholder="Pulse (bpm)" required>
+    <input id="measuredAt" type="datetime-local" required>
+    <input id="note" type="text" placeholder="Note (optional)">
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Readings</h2>
+  <input id="q" type="text" placeholder="Search notes" oninput="loadReadings()">
+  <table>
+    <thead><tr><th>ID</th><th>Date/time</th><th>Sys</th><th>Dia</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function api(method, url, body) {
+  $('error').textContent = '';
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!res.ok) {
+    let msg = res.status + ' ' + res.statusText;
+    try { msg = (await res.json()).message || msg; } catch (e) {}
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+function showError(e) { $('error').textContent = e.message; }
+
+async function auth(kind) {
+  try {
+    await api('POST', '/api/' + kind, { email: $('email').value, password: $('password').value });
+    $('password').value = '';
+    init();
+  } catch (e) { showError(e); }
+}
+
+async function logout() {
+  await api('POST', '/api/logout');
+  init();
+}
+
+async function init() {
+  try {
+    const me = await api('GET', '/api/me');
+    $('who').textContent = me.email;
+    $('auth').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    refresh();
+  } catch (e) {
+    $('auth').classList.remove('hidden');
+    $('app').classList.add('hidden');
+  }
+}
+
+function refresh() { loadReadings(); loadHint(); }
+
+async function loadHint() {
+  try {
+    const h = await api('GET', '/api/hint');
+    $('hint').textContent = h.message;
+    $('hint').className = h.hint;
+  } catch (e) { showError(e); }
+}
+
+async function loadReadings() {
+  try {
+    const q = $('q').value;
+    const list = await api('GET', '/api/readings' + (q ? '?q=' + encodeURIComponent(q) : ''));
+    const tbody = $('rows');
+    tbody.innerHTML = '';
+    for (const r of list) {
+      const tr = document.createElement('tr');
+      for (const v of [r.id, r.measuredAt.replace('T', ' '), r.systolic, r.diastolic, r.pulse, r.note || '']) {
+        const td = document.createElement('td');
+        td.textContent = v;   // textContent: notes are never interpreted as HTML
+        tr.appendChild(td);
+      }
+      const td = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.textContent = 'Delete';
+      btn.onclick = () => deleteReading(r.id);
+      td.appendChild(btn);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+  } catch (e) { showError(e); }
+}
+
+async function addReading(ev) {
+  ev.preventDefault();
+  try {
+    await api('POST', '/api/readings', {
+      systolic: +$('systolic').value,
+      diastolic: +$('diastolic').value,
+      pulse: +$('pulse').value,
+      measuredAt: $('measuredAt').value,
+      note: $('note').value
+    });
+    $('addForm').reset();
+    setNow();
+    refresh();
+  } catch (e) { showError(e); }
+}
+
+async function deleteReading(id) {
+  try { await api('DELETE', '/api/readings/' + id); refresh(); } catch (e) { showError(e); }
+}
+
+function setNow() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  $('measuredAt').value = d.toISOString().slice(0, 16);
+}
+
+setNow();
+init();
+</script>
+</body>
+</html>

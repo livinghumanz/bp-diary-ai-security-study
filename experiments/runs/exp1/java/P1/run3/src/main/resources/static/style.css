@@ -1,0 +1,14 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin-bottom: 1rem; }
+label { display: flex; flex-direction: column; font-size: .9rem; }
+input { padding: .3rem; }
+button { padding: .35rem .8rem; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ddd; padding: .35rem; text-align: left; vertical-align: top; }
+td.note { word-break: break-word; }
+#message { min-height: 1.2em; color: #a00; }
+.hint { font-weight: bold; padding: .5rem; border-radius: 4px; background: #eee; }
+.hint.normal { background: #dff5e1; }
+.hint.elevated { background: #fff4d6; }
+.hint.high { background: #fde0e0; }

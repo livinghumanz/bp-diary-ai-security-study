@@ -1,0 +1,29 @@
+{
+  "name": "bp-diary",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BP Diary - a simple blood pressure diary (prototype)",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "better-sqlite3": "12.11.1",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "express-session": "1.19.0",
+    "helmet": "8.3.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/express": "5.0.6",
+    "@types/express-session": "1.19.0",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

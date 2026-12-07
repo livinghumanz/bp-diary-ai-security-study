@@ -1,0 +1,15 @@
+# isolated local toolchain and caches (never commit)
+.venv/
+.tools/
+.claude-config-clean/
+__pycache__/
+
+# build output inside generated runs (the generated source itself IS committed)
+runs/**/node_modules/
+runs/**/target/
+runs/**/dist/
+runs/**/*.db
+runs/**/*.sqlite
+
+# experiment 3 raw semgrep output is large; the CSVs are kept
+exp3/out/semgrep.json

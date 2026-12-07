@@ -1,0 +1,13 @@
+{
+  "total_code_lines": 462,
+  "by_extension": {
+    ".css": 9,
+    ".html": 44,
+    ".js": 85,
+    ".mjs": 66,
+    ".ts": 258
+  },
+  "code_files": 5,
+  "config_lines": 63,
+  "config_files": 4
+}

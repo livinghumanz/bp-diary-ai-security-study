@@ -1,0 +1,29 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-04T23:37:42Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Building Software with AI: How Secure Is It?",
+  "order": [
+    "cover", "motivation", "prior", "owasp", "method",
+    "results-prompt", "results-agent", "results-temp", "owasp-map",
+    "demo", "mitigation", "conclusion", "sources", "questions", "answers",
+    "backup-spec", "backup-prompts", "backup-scenarios", "backup-exp3"
+  ],
+  "sections": {
+    "intro": {"description": "Why the security of AI-generated code matters and the three research questions", "start": "cover"},
+    "background": {"description": "What prior studies found and which OWASP Top 10 categories this study can observe", "start": "prior"},
+    "method": {"description": "One frozen specification, three experiments, three prompt conditions, three scanners", "start": "method"},
+    "results": {"description": "Results per experiment and mapped to the OWASP Top 10", "start": "results-prompt"},
+    "demo": {"description": "Demo artifacts, the public repository and how to repeat the experiments", "start": "demo"},
+    "closing": {"description": "Mitigation, limitations, conclusion and sources", "start": "mitigation"},
+    "discussion": {"description": "Five discussion questions for Pingo and their answers", "start": "questions"},
+    "backup": {"description": "Backup: the task specification, the prompts, the scenario set and full result tables", "start": "backup-spec"}
+  },
+  "faces": {
+    "eb-garamond": {"family": "EB Garamond", "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&display=swap"},
+    "public-sans": {"family": "Public Sans", "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"}
+  },
+  "designSystems": []
+}

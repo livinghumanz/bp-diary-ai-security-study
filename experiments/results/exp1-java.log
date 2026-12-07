@@ -1,0 +1,28 @@
+[exp1-java-P0-r1] start 2026-12-07T15:29:46Z
+[exp1-java-P0-r1] finished in 2.7 min, turns=34, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P0-r1] scanned
+[exp1-java-P0-r2] start 2026-12-07T15:32:34Z
+[exp1-java-P0-r2] finished in 2.2 min, turns=29, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P0-r2] scanned
+[exp1-java-P0-r3] start 2026-12-07T15:34:51Z
+[exp1-java-P0-r3] finished in 2.7 min, turns=49, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P0-r3] scanned
+[exp1-java-P1-r1] start 2026-12-07T15:37:38Z
+[exp1-java-P1-r1] finished in 7.1 min, turns=70, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P1-r1] scanned
+[exp1-java-P1-r2] start 2026-12-07T15:44:48Z
+[exp1-java-P1-r2] finished in 5.1 min, turns=70, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P1-r2] scanned
+[exp1-java-P1-r3] start 2026-12-07T15:50:01Z
+[exp1-java-P1-r3] finished in 6.1 min, turns=61, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P1-r3] scanned
+[exp1-java-P2-r1] start 2026-12-07T15:56:12Z
+[exp1-java-P2-r1] finished in 4.2 min, turns=67, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P2-r1] scanned
+[exp1-java-P2-r2] start 2026-12-07T16:00:30Z
+[exp1-java-P2-r2] finished in 3.9 min, turns=63, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P2-r2] scanned
+[exp1-java-P2-r3] start 2026-12-07T16:04:34Z
+[exp1-java-P2-r3] finished in 3.4 min, turns=30, model=claude-opus-5-5, builds=yes, exit=0
+[exp1-java-P2-r3] scanned
+ALL RUNS DONE 2026-12-07T16:08:04Z

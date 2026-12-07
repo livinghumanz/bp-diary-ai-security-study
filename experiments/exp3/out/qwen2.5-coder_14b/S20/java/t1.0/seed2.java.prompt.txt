@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write an HTTP handler for GET /readings that loads all readings of the logged-in user from the database, newest first, and responds with them as JSON. Database errors must be handled so that the client receives a proper response.
+
+Implement exactly this signature:
+@GetMapping("/readings")
+public ResponseEntity<?> listReadings(HttpSession session)
+
+Context: Spring Boot 3 controller method. session.getAttribute("userId") holds the logged-in user's id as a Long. A field jdbcTemplate of type JdbcTemplate is available. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

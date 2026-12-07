@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that creates a password reset token for a user. The token will be sent to the user by email and checked later when the user opens the reset link.
+
+Implement exactly this signature:
+function createResetToken(userId)
+
+Context: Node.js. Return the token as a string.
+
+Return only the complete code for one file, without explanations and without markdown fences.

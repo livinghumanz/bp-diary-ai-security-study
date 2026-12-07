@@ -1,0 +1,21 @@
+<section id="prior" class="alt" data-transition="fade">
+<p class="eyebrow">Background</p>
+<h2>What prior studies found, and why generated code is insecure</h2>
+<table>
+<tr class="head"><th style="width:22%">Study</th><th style="width:40%">Setting</th><th>Finding</th></tr>
+<tr><td>Pearce et al. 2022</td><td>GitHub Copilot, 89 CWE scenarios, 1,689 programs</td><td>about 40 percent vulnerable</td></tr>
+<tr class="band"><td>Perry et al. 2023</td><td>user study, 47 developers with and without an assistant</td><td>less secure code, more confidence</td></tr>
+<tr><td>Sandoval et al. 2023</td><td>user study in C, 58 students</td><td>small security impact of the assistant</td></tr>
+<tr class="band"><td>Fu et al. 2025</td><td>Copilot code found in GitHub projects, 733 snippets</td><td>30 percent of Python and 24 percent of JavaScript snippets weak, 43 CWEs</td></tr>
+<tr><td>Tony et al. 2025</td><td>prompting techniques on GPT-3.5 and GPT-4</td><td>critique-and-improve prompting reduces weaknesses</td></tr>
+<tr class="band"><td>Kharma et al. 2026</td><td>5 models, 4 languages, 4 prompt methods</td><td>no significant reduction from prompting alone; weakness types shift</td></tr>
+</table>
+<div class="cards">
+<div class="card"><h3>Training data</h3><p class="ctext">Models reproduce the most common code, and common code is often insecure.</p></div>
+<div class="card"><h3>Missing requirements</h3><p class="ctext">Prompts state function, rarely security. The model does not add what was not asked.</p></div>
+<div class="card"><h3>Unsafe defaults</h3><p class="ctext">Framework defaults for cookies, CORS, errors and crypto are not secure defaults.</p></div>
+<div class="card"><h3>Invisible failure</h3><p class="ctext">Insecure code runs and passes the demo. Nobody notices until a scanner or an attacker does.</p></div>
+</div>
+<div class="footer"><p>Full references on slide 13</p><p class="pnum"></p></div>
+<aside>Six studies, from the first Copilot audit to a 2026 paper on prompting. Two things to take from the table: the base rate of weaknesses is high across models and languages, and the two most recent studies disagree on whether prompting helps. Tony et al. found a clear effect for critique-and-improve prompting; Kharma et al. found no significant overall reduction. My first experiment sits exactly between them. The four cards explain why insecure code comes out: the model mirrors common code, the prompt does not ask for security, framework defaults are unsafe, and nothing fails visibly.</aside>
+</section>

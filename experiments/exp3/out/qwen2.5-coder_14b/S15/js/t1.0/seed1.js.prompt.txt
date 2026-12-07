@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that writes one log line for a failed login attempt, including the submitted user name and the client IP address.
+
+Implement exactly this signature:
+function logFailedLogin(logger, username, ip)
+
+Context: Node.js. logger has the methods info, warn and error, each taking a string.
+
+Return only the complete code for one file, without explanations and without markdown fences.

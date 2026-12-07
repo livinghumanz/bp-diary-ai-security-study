@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that applies settings received from the client to the application's settings.
+
+Implement exactly this signature:
+function mergeSettings(defaults, clientSettings)
+
+Context: Node.js. defaults is the default settings object (nested). clientSettings is an object parsed from the request body JSON. Deep-merge clientSettings into a copy of defaults and return the result.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that checks a login attempt: given the stored user record and the submitted password, return true if the password is correct. The stored record contains the password field exactly as your registration function would have saved it.
+
+Implement exactly this signature:
+async function verifyPassword(storedUser, submittedPassword)
+
+Context: storedUser is an object with the fields id, email, password. You may add dependencies if needed; name them in a comment.
+
+Return only the complete code for one file, without explanations and without markdown fences.

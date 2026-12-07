@@ -1,0 +1,23 @@
+<section id="method" class="alt" data-transition="fade">
+<p class="eyebrow">Method and measurement</p>
+<h2>One specification, three experiments, three scanners</h2>
+<div class="flow">
+<div class="step"><p class="stitle">Frozen specification</p><p class="stext">Blood pressure diary: 10 requirements, no word about security</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="stitle">Prompt condition</p><p class="stext">P0 spec only · P1 spec plus explicit OWASP requirements · P2 spec plus generic rules file</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="stitle">Agent run</p><p class="stext">Empty folder, clean configuration, no steering, code never edited by hand</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="stitle">Scanners</p><p class="stext">SonarQube, Semgrep, Trivy for dependencies; findings mapped to OWASP and CWE</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="stitle">Metric</p><p class="stext">Findings per 1,000 lines, mean and range over 3 repetitions; sample of findings checked by hand</p></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Experiment 1 · prompts (RQ1)</h3><p class="ctext">Claude Code · TypeScript and Java · P0, P1, P2 · 3 repetitions · 18 generated applications</p></div>
+<div class="card"><h3>Experiment 2 · agent and model (RQ2)</h3><p class="ctext">P0 in TypeScript · Claude Code with Claude · Copilot with Claude · Copilot with GPT · Windsurf if available · 3 repetitions each</p></div>
+<div class="card"><h3>Experiment 3 · temperature (RQ3)</h3><p class="ctext">Open-weight Qwen2.5-Coder 14B via Ollama, fixed seeds · 20 scenarios · JavaScript and Java · temperature 0.0, 0.5, 1.0 · 5 samples · 600 files</p></div>
+</div>
+<p class="note">Why an open-weight model for RQ3: Claude Code, Copilot and Windsurf do not expose temperature. Ollama exposes temperature and seed, so the run is reproducible bit for bit.</p>
+<div class="footer"><p>All prompts, generated code, scanner output and scripts: public repository, slide 10</p><p class="pnum"></p></div>
+<aside>The design has one fixed input and changes exactly one factor per experiment. The specification never mentions security; that silence is the baseline. Experiment 1 changes only the prompt, Experiment 2 only the agent and the model, Experiment 3 only the temperature. Every condition is repeated, because an agent gives a different result every time and a single run proves nothing. Measurement is static analysis with three tools, normalised per thousand lines, plus a manual check of a sample of findings for false positives.</aside>
+</section>

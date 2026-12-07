@@ -1,0 +1,32 @@
+<section id="conclusion" data-transition="fade">
+<p class="eyebrow">Limitations, conclusion and recommendations</p>
+<h2>What can be said so far</h2>
+<p class="draft">Draft: final wording after Experiments 1 and 2</p>
+<div class="two">
+<div class="col">
+<h3>Limitations</h3>
+<ul class="small">
+<li>Three repetitions per condition; at temperature 0 the five samples are nearly identical.</li>
+<li>Static analysis measures what it has rules for. Semgrep found the expected weakness in 8 to 15 percent of samples; the pattern checks are indicators, not proofs. A sample of findings is reviewed by hand.</li>
+<li>One open-weight model for temperature; one small application for prompts and agents.</li>
+<li>Tool versions and model ids change monthly. Everything used is recorded in the repository.</li>
+</ul>
+</div>
+<div class="col">
+<h3>Conclusion so far</h3>
+<ul class="small">
+<li>Temperature is not a security setting. It changes variety, not the model’s habits.</li>
+<li>The model’s habits decide: some practices are always right, some are always missing, some depend on the language.</li>
+<li>RQ1 and RQ2: to be completed from Experiments 1 and 2.</li>
+</ul>
+<h3>Recommendations (draft)</h3>
+<ul class="small">
+<li>Put security into the prompt or a rules file every time. The model does not add it.</li>
+<li>Scan every generated change with more than one tool, and read it for absent checks.</li>
+<li>Treat the language as part of the risk. Java and JavaScript fail differently.</li>
+</ul>
+</div>
+</div>
+<div class="footer"><p>Conclusion slide; discussion questions follow after the sources</p><p class="pnum"></p></div>
+<aside>The limitations first, because they shape how much weight the numbers carry. Then what can already be concluded from Experiment 3, and the two research questions that are still open. The recommendations are a draft and will be sharpened once the prompt and agent results are in.</aside>
+</section>

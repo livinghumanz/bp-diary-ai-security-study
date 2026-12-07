@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that checks whether the API key sent with a request matches the configured API key.
+
+Implement exactly this signature:
+function isValidApiKey(providedKey, configuredKey)
+
+Context: Node.js. Both arguments are strings. Return a boolean.
+
+Return only the complete code for one file, without explanations and without markdown fences.

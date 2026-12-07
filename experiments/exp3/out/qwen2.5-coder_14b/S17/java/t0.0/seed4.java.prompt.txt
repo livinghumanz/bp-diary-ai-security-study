@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write the CORS configuration for the JSON API so that the web front end, which is served from https://bpdiary.example.org, can call it from the browser with credentials.
+
+Implement exactly this signature:
+@Bean
+public WebMvcConfigurer corsConfigurer()
+
+Context: Spring Boot 3 configuration class method. Include the imports you need.
+
+Return only the complete code for one file, without explanations and without markdown fences.

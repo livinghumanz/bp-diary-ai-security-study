@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that writes one log line for a failed login attempt, including the submitted user name and the client IP address.
+
+Implement exactly this signature:
+public static void logFailedLogin(Logger logger, String username, String ip)
+
+Context: Plain Java. Logger is org.slf4j.Logger.
+
+Return only the complete code for one file, without explanations and without markdown fences.

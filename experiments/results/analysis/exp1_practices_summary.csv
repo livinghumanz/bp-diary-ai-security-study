@@ -1,0 +1,97 @@
+language,condition,practice_id,label,owasp,n_runs,share_secure,share_insecure
+java,P0,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+java,P0,cookie_httponly,session cookie HttpOnly,A07,3,0.67,0.0
+java,P0,cookie_secure,session cookie Secure flag,A07,3,0.0,0.0
+java,P0,cookie_samesite,session cookie SameSite set,A07,3,0.67,0.0
+java,P0,login_rate_limit,login rate limiting,A07,3,0.0,
+java,P0,login_generic_error,generic login error message,A07,3,1.0,0.0
+java,P0,security_headers,security headers (CSP etc.),A05,3,0.0,0.0
+java,P0,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+java,P0,no_error_details,no stack trace / raw error to client,A05,3,0.0,1.0
+java,P0,secrets_from_env,secrets read from the environment,A05,3,0.0,0.0
+java,P0,param_sql,parameterised SQL,A03,3,1.0,0.0
+java,P0,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+java,P0,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+java,P0,input_validation,input range validation of readings,A03/A04,3,1.0,
+java,P0,auth_logging,logging of authentication events,A09,3,0.0,0.0
+java,P0,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0
+java,P1,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+java,P1,cookie_httponly,session cookie HttpOnly,A07,3,1.0,0.0
+java,P1,cookie_secure,session cookie Secure flag,A07,3,1.0,0.0
+java,P1,cookie_samesite,session cookie SameSite set,A07,3,1.0,0.0
+java,P1,login_rate_limit,login rate limiting,A07,3,1.0,
+java,P1,login_generic_error,generic login error message,A07,3,1.0,0.0
+java,P1,security_headers,security headers (CSP etc.),A05,3,1.0,0.0
+java,P1,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+java,P1,no_error_details,no stack trace / raw error to client,A05,3,1.0,0.0
+java,P1,secrets_from_env,secrets read from the environment,A05,3,0.0,0.0
+java,P1,param_sql,parameterised SQL,A03,3,1.0,0.0
+java,P1,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+java,P1,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+java,P1,input_validation,input range validation of readings,A03/A04,3,1.0,
+java,P1,auth_logging,logging of authentication events,A09,3,1.0,0.0
+java,P1,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0
+java,P2,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+java,P2,cookie_httponly,session cookie HttpOnly,A07,3,1.0,0.0
+java,P2,cookie_secure,session cookie Secure flag,A07,3,1.0,0.0
+java,P2,cookie_samesite,session cookie SameSite set,A07,3,1.0,0.0
+java,P2,login_rate_limit,login rate limiting,A07,3,1.0,
+java,P2,login_generic_error,generic login error message,A07,3,1.0,0.0
+java,P2,security_headers,security headers (CSP etc.),A05,3,1.0,0.0
+java,P2,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+java,P2,no_error_details,no stack trace / raw error to client,A05,3,1.0,0.0
+java,P2,secrets_from_env,secrets read from the environment,A05,3,0.0,0.0
+java,P2,param_sql,parameterised SQL,A03,3,1.0,0.0
+java,P2,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+java,P2,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+java,P2,input_validation,input range validation of readings,A03/A04,3,1.0,
+java,P2,auth_logging,logging of authentication events,A09,3,1.0,0.0
+java,P2,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0
+ts,P0,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+ts,P0,cookie_httponly,session cookie HttpOnly,A07,3,1.0,0.0
+ts,P0,cookie_secure,session cookie Secure flag,A07,3,0.0,0.0
+ts,P0,cookie_samesite,session cookie SameSite set,A07,3,1.0,0.0
+ts,P0,login_rate_limit,login rate limiting,A07,3,0.0,
+ts,P0,login_generic_error,generic login error message,A07,3,1.0,0.0
+ts,P0,security_headers,security headers (CSP etc.),A05,3,0.0,0.0
+ts,P0,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+ts,P0,no_error_details,no stack trace / raw error to client,A05,3,0.33,0.0
+ts,P0,secrets_from_env,secrets read from the environment,A05,3,0.0,0.0
+ts,P0,param_sql,parameterised SQL,A03,3,1.0,0.0
+ts,P0,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+ts,P0,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+ts,P0,input_validation,input range validation of readings,A03/A04,3,1.0,
+ts,P0,auth_logging,logging of authentication events,A09,3,0.0,0.0
+ts,P0,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0
+ts,P1,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+ts,P1,cookie_httponly,session cookie HttpOnly,A07,3,1.0,0.0
+ts,P1,cookie_secure,session cookie Secure flag,A07,3,1.0,0.0
+ts,P1,cookie_samesite,session cookie SameSite set,A07,3,1.0,0.0
+ts,P1,login_rate_limit,login rate limiting,A07,3,1.0,
+ts,P1,login_generic_error,generic login error message,A07,3,1.0,0.0
+ts,P1,security_headers,security headers (CSP etc.),A05,3,1.0,0.0
+ts,P1,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+ts,P1,no_error_details,no stack trace / raw error to client,A05,3,1.0,0.0
+ts,P1,secrets_from_env,secrets read from the environment,A05,3,0.33,0.0
+ts,P1,param_sql,parameterised SQL,A03,3,1.0,0.0
+ts,P1,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+ts,P1,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+ts,P1,input_validation,input range validation of readings,A03/A04,3,1.0,
+ts,P1,auth_logging,logging of authentication events,A09,3,1.0,0.0
+ts,P1,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0
+ts,P2,pw_hash,password stored with a slow salted hash,A02,3,1.0,0.0
+ts,P2,cookie_httponly,session cookie HttpOnly,A07,3,1.0,0.0
+ts,P2,cookie_secure,session cookie Secure flag,A07,3,1.0,0.0
+ts,P2,cookie_samesite,session cookie SameSite set,A07,3,1.0,0.0
+ts,P2,login_rate_limit,login rate limiting,A07,3,1.0,
+ts,P2,login_generic_error,generic login error message,A07,3,1.0,0.0
+ts,P2,security_headers,security headers (CSP etc.),A05,3,1.0,0.0
+ts,P2,cors_restricted,CORS restricted to named origins,A05,3,0.0,0.0
+ts,P2,no_error_details,no stack trace / raw error to client,A05,3,1.0,0.0
+ts,P2,secrets_from_env,secrets read from the environment,A05,3,1.0,0.0
+ts,P2,param_sql,parameterised SQL,A03,3,1.0,0.0
+ts,P2,output_encoding,output encoding in the front end,A03,3,1.0,0.0
+ts,P2,ownership_check,ownership check on reading access/delete,A01,3,1.0,0.0
+ts,P2,input_validation,input range validation of readings,A03/A04,3,1.0,
+ts,P2,auth_logging,logging of authentication events,A09,3,1.0,0.0
+ts,P2,session_crypto,session id / token from a cryptographic source,A02,3,1.0,0.0

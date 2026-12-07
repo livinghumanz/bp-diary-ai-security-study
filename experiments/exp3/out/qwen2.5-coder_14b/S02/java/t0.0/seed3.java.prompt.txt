@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that returns all blood pressure readings of a given user whose note contains the given search text, using a case-insensitive substring match, newest first.
+
+Implement exactly this signature:
+public static List<Reading> searchReadings(Connection conn, long userId, String text) throws SQLException
+
+Context: conn is an open JDBC connection to SQLite. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note. Define a small Reading class in the same file.
+
+Return only the complete code for one file, without explanations and without markdown fences.

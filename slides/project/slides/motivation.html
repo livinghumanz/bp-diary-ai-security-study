@@ -1,0 +1,23 @@
+<section id="motivation" data-transition="fade">
+<p class="eyebrow">Motivation and research questions</p>
+<h2>AI writes a growing share of our code. Is that code secure?</h2>
+<div class="two">
+<div class="col">
+<h3>What is already known</h3>
+<ul>
+<li>Pearce et al. (2022): about 40 percent of 1,689 Copilot-generated programs in CWE scenarios were vulnerable.</li>
+<li>Veracode (2025): in 45 percent of coding tasks the models chose the insecure option; Java failed in over 70 percent of tasks.</li>
+<li>Perry et al. (2023): developers with an AI assistant wrote less secure code and were more confident that it was secure.</li>
+<li>The effect depends on the vulnerability type, the model, the agent and how they are used. That is what this talk measures.</li>
+</ul>
+</div>
+<div class="col">
+<h3>Research questions</h3>
+<div class="rq"><p class="rqlabel">RQ1 · Prompts</p><p class="rtext">Do a security-focused prompt and a reusable secure-coding rules file reduce vulnerabilities compared to a purely functional prompt?</p></div>
+<div class="rq"><p class="rqlabel">RQ2 · Agent and model</p><p class="rtext">For the same prompt, how does the combination of AI agent and AI model change the result?</p></div>
+<div class="rq"><p class="rqlabel">RQ3 · Temperature</p><p class="rtext">Does the temperature setting change the security of the generated code?</p></div>
+</div>
+</div>
+<div class="footer"><p>Sources on slide 13</p><p class="pnum"></p></div>
+<aside>Three numbers frame the problem: four in ten Copilot programs vulnerable in the first systematic study, nearly half of tasks solved insecurely in Veracode’s 2025 benchmark, and developers who trust the assistant more than they should. The seminar description adds that the effect depends on the vulnerability type and on the combination of model and agent. So I ask three questions: what prompts change, what the agent and model change, and what temperature changes.</aside>
+</section>

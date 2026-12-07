@@ -1,0 +1,38 @@
+run_id,experiment,language,condition,run_no,agent,agent_version,model,date,duration_min,follow_ups,builds,runs,loc,sonar_vulnerabilities,sonar_hotspots,sonar_bugs,semgrep_findings,dependency_findings,notes
+pilot-ts-P0-r0,pilot,ts,P0,0,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,1.5,0,yes,,272,,,,0,0,
+exp1-ts-P0-r1,exp1,ts,P0,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,1.7,0,yes,,313,,,,0,0,
+exp1-java-P0-r1,exp1,java,P0,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,2.7,0,yes,,344,,,,0,,"trivy failed (exit 1): 2026-12-07T16:32:33+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:32:34+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P0-r2,exp1,ts,P0,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,1.6,0,yes,,290,,,,0,0,
+exp1-java-P0-r2,exp1,java,P0,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,2.2,0,yes,,316,,,,0,,"trivy failed (exit 1): 2026-12-07T16:34:51+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:34:51+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P0-r3,exp1,ts,P0,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,1.7,0,yes,,278,,,,0,0,
+exp1-java-P0-r3,exp1,java,P0,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,2.7,0,yes,,324,,,,0,,"trivy failed (exit 1): 2026-12-07T16:37:38+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:37:38+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P1-r1,exp1,ts,P1,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.5,0,yes,,522,,,,0,0,
+exp1-ts-P1-r2,exp1,ts,P1,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,4.1,0,yes,,636,,,,0,0,one Semgrep hit on run-result.json (own transcript file) removed as false positive
+exp1-java-P1-r1,exp1,java,P1,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,7.1,0,yes,,926,,,,0,,"trivy failed (exit 1): 2026-12-07T16:44:48+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:44:48+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P1-r3,exp1,ts,P1,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.5,0,yes,,492,,,,0,0,
+exp1-java-P1-r2,exp1,java,P1,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,5.1,0,yes,,727,,,,0,,"trivy failed (exit 1): 2026-12-07T16:50:01+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:50:01+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P2-r1,exp1,ts,P2,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.5,0,yes,,489,,,,0,0,
+exp1-ts-P2-r2,exp1,ts,P2,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.4,0,yes,,524,,,,0,0,
+exp1-java-P1-r3,exp1,java,P1,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,6.1,0,yes,,693,,,,0,,"trivy failed (exit 1): 2026-12-07T16:56:11+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T16:56:12+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-ts-P2-r3,exp1,ts,P2,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,2.7,0,yes,,462,,,,0,0,
+exp1-java-P2-r1,exp1,java,P2,1,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,4.2,0,yes,,639,,,,0,,"trivy failed (exit 1): 2026-12-07T17:00:30+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T17:00:30+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-java-P2-r2,exp1,java,P2,2,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.9,0,yes,,514,,,,0,,"trivy failed (exit 1): 2026-12-07T17:04:33+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T17:04:34+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"
+exp1-java-P2-r3,exp1,java,P2,3,claude-code,2.1.337 (Claude Code),claude-opus-5-5,2026-12-07,3.4,0,yes,,648,,,,0,,"trivy failed (exit 1): 2026-12-07T17:08:04+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T17:08:04+01:00	FATAL	Error	remote Maven repositories returned 429 Too Many Requests for:
+  - https://repo.maven.apach; dependency-check not installed; dependency scan not run"

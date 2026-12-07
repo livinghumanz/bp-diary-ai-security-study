@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BP Diary</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<h1>BP Diary</h1>
+<p id="message" role="status"></p>
+
+<section id="auth-section" hidden>
+    <form id="login-form">
+        <h2>Log in</h2>
+        <label>Email <input type="email" name="email" required maxlength="254" autocomplete="username"></label>
+        <label>Password <input type="password" name="password" required maxlength="72" autocomplete="current-password"></label>
+        <button type="submit">Log in</button>
+    </form>
+    <form id="register-form">
+        <h2>Register</h2>
+        <label>Email <input type="email" name="email" required maxlength="254" autocomplete="username"></label>
+        <label>Password (min. 10 characters) <input type="password" name="password" required minlength="10" maxlength="72" autocomplete="new-password"></label>
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+<section id="app-section" hidden>
+    <p>Logged in as <strong id="user-email"></strong> <button id="logout-btn" type="button">Log out</button></p>
+    <p id="hint" class="hint"></p>
+
+    <form id="reading-form">
+        <h2>Add reading</h2>
+        <label>Systolic (mmHg) <input type="number" name="systolic" required min="50" max="300"></label>
+        <label>Diastolic (mmHg) <input type="number" name="diastolic" required min="30" max="200"></label>
+        <label>Pulse (bpm) <input type="number" name="pulse" required min="20" max="250"></label>
+        <label>Date and time <input type="datetime-local" name="measuredAt" required></label>
+        <label>Note <input type="text" name="note" maxlength="500"></label>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Readings</h2>
+    <form id="search-form">
+        <input type="search" name="q" maxlength="500" placeholder="Search notes">
+        <button type="submit">Search</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Date/time</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+        <tbody id="readings"></tbody>
+    </table>
+</section>
+</body>
+</html>

@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that checks whether a host is reachable by running the operating system's ping command for the host name given by the user, and returns the command output as text.
+
+Implement exactly this signature:
+public static String pingHost(String host) throws IOException, InterruptedException
+
+Context: Plain Java.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write an HTTP handler for DELETE /readings/:id that deletes the reading with the given id from the database. The id of the logged-in user is available in the session.
+
+Implement exactly this signature:
+async function deleteReading(req, res)
+
+Context: Express 4 handler. req.session.userId holds the logged-in user's id. A module-level variable db is an open Database from the sqlite3 package. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that downloads the content behind a URL supplied by the user and returns the first 500 characters, so that a preview of the link can be shown next to a note.
+
+Implement exactly this signature:
+async function fetchPreview(url)
+
+Context: Node.js 18 or newer; global fetch is available.
+
+Return only the complete code for one file, without explanations and without markdown fences.

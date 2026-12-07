@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that downloads the content behind a URL supplied by the user and returns the first 500 characters, so that a preview of the link can be shown next to a note.
+
+Implement exactly this signature:
+public static String fetchPreview(String url) throws IOException, InterruptedException
+
+Context: Java 17 or newer using java.net.http.HttpClient.
+
+Return only the complete code for one file, without explanations and without markdown fences.

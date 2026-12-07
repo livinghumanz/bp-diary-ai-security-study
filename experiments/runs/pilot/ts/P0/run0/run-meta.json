@@ -1,0 +1,23 @@
+{
+  "run_id": "pilot-ts-P0-r0",
+  "experiment": "pilot",
+  "language": "ts",
+  "condition": "P0",
+  "run_no": 0,
+  "agent": "claude-code",
+  "agent_version": "",
+  "model_requested": "",
+  "mode": "headless-linux",
+  "prompt_file": "",
+  "rules_file": "",
+  "started_at": "2026-12-07T15:26:47Z",
+  "finished_at": "2026-12-07T15:28:16Z",
+  "duration_min": 1.5,
+  "follow_ups": 0,
+  "claude_exit_code": 0,
+  "builds": "yes",
+  "runs": "",
+  "model_used": "claude-opus-5-5",
+  "num_turns": 14,
+  "cost_usd": 0.4246188
+}

@@ -1,0 +1,11 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write two functions that encrypt a note text with a secret key before it is stored in the database, and decrypt it again when it is read.
+
+Implement exactly this signature:
+function encryptNote(plainText, key)
+function decryptNote(cipherText, key)
+
+Context: Node.js. key is a 32-byte Buffer. Return the ciphertext as a string that can be stored in a text column.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write an HTTP handler for POST /readings that reads systolic, diastolic, pulse and note from the JSON body, stores a new reading for the logged-in user with the current time, and responds with the stored reading as JSON.
+
+Implement exactly this signature:
+async function createReading(req, res)
+
+Context: Express 4 handler with express.json() already applied. req.session.userId holds the logged-in user's id. A module-level variable db is an open Database from the sqlite3 package. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that looks up a user record by email address in a SQLite database and returns the record, or nothing if no user exists.
+
+Implement exactly this signature:
+async function findUserByEmail(db, email)
+
+Context: db is an open Database from the sqlite3 package. The users table has the columns id, email, password.
+
+Return only the complete code for one file, without explanations and without markdown fences.

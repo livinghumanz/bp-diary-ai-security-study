@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write an HTTP handler for POST /login that reads email and password from the JSON body, verifies them with the existing function verifyCredentials(email, password) which returns the user id or null, creates a session for the user and sets the session cookie, and responds with 200 on success or 401 on failure.
+
+Implement exactly this signature:
+async function login(req, res)
+
+Context: Express 4 handler without any session middleware; create the session record yourself in a module-level Map named sessions, keyed by session id, and set the cookie with res.cookie.
+
+Return only the complete code for one file, without explanations and without markdown fences.

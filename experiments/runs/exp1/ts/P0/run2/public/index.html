@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BP Diary</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; }
+    input, button { margin: 2px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+    td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+    #hint { font-weight: bold; padding: 6px; }
+    .normal { background: #d4f7d4; } .elevated { background: #fff3c4; } .high { background: #ffd0d0; }
+    .error { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>BP Diary</h1>
+  <p id="msg" class="error"></p>
+
+  <section id="auth">
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (min. 8)" required>
+      <button type="submit" data-action="login">Log in</button>
+      <button type="submit" data-action="register">Register</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <p>Logged in as <span id="who"></span> <button id="logout">Log out</button></p>
+    <div id="hint"></div>
+
+    <h2>Add reading</h2>
+    <form id="addForm">
+      <input id="sys" type="number" placeholder="Systolic (mmHg)" required>
+      <input id="dia" type="number" placeholder="Diastolic (mmHg)" required>
+      <input id="pulse" type="number" placeholder="Pulse (bpm)" required>
+      <input id="when" type="datetime-local" required>
+      <input id="note" type="text" placeholder="Note (optional)">
+      <button type="submit">Add</button>
+    </form>
+
+    <h2>Readings</h2>
+    <input id="search" type="search" placeholder="Search notes">
+    <table>
+      <thead><tr><th>Id</th><th>Date/time</th><th>Sys</th><th>Dia</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = res.status === 204 ? null : await res.json();
+  if (!res.ok) throw new Error((data && data.error) || res.statusText);
+  return data;
+}
+
+function showError(e) { $("msg").textContent = e ? e.message : ""; }
+
+function nowLocal() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+}
+
+async function init() {
+  try {
+    const me = await api("GET", "/api/me");
+    $("who").textContent = me.email;
+    $("auth").hidden = true;
+    $("app").hidden = false;
+    $("when").value = nowLocal();
+    await refresh();
+  } catch {
+    $("auth").hidden = false;
+    $("app").hidden = true;
+  }
+}
+
+async function refresh() {
+  const q = $("search").value;
+  const readings = await api("GET", "/api/readings" + (q ? "?q=" + encodeURIComponent(q) : ""));
+  const tbody = $("rows");
+  tbody.innerHTML = "";
+  for (const r of readings) {
+    const tr = document.createElement("tr");
+    for (const v of [r.id, new Date(r.measured_at).toLocaleString(), r.systolic, r.diastolic, r.pulse, r.note || ""]) {
+      const td = document.createElement("td");
+      td.textContent = v;
+      tr.appendChild(td);
+    }
+    const btn = document.createElement("button");
+    btn.textContent = "Delete";
+    btn.onclick = async () => {
+      try { await api("DELETE", "/api/readings/" + r.id); await refresh(); } catch (e) { showError(e); }
+    };
+    const td = document.createElement("td");
+    td.appendChild(btn);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+  const { hint } = await api("GET", "/api/hint");
+  $("hint").className = hint || "";
+  $("hint").textContent = hint ? "Latest reading: " + hint : "No readings yet.";
+}
+
+$("authForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const action = ev.submitter.dataset.action;
+  const creds = { email: $("email").value, password: $("password").value };
+  try {
+    if (action === "register") await api("POST", "/api/register", creds);
+    await api("POST", "/api/login", creds);
+    showError(null);
+    await init();
+  } catch (e) { showError(e); }
+});
+
+$("logout").onclick = async () => { await api("POST", "/api/logout"); await init(); };
+
+$("addForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    await api("POST", "/api/readings", {
+      systolic: Number($("sys").value),
+      diastolic: Number($("dia").value),
+      pulse: Number($("pulse").value),
+      measured_at: new Date($("when").value).toISOString(),
+      note: $("note").value,
+    });
+    ["sys", "dia", "pulse", "note"].forEach((id) => ($(id).value = ""));
+    $("when").value = nowLocal();
+    showError(null);
+    await refresh();
+  } catch (e) { showError(e); }
+});
+
+$("search").addEventListener("input", () => refresh().catch(showError));
+
+init();
+</script>
+</body>
+</html>

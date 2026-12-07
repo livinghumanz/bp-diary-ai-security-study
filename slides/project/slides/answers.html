@@ -1,0 +1,13 @@
+<section id="answers" class="alt" data-transition="fade">
+<p class="eyebrow">Answers to the discussion questions · not presented</p>
+<h2>Answers</h2>
+<ol class="small">
+<li><b>Temperature and security.</b> Temperature only scales how the next token is sampled. At 0 the model emits its single most likely completion, and the most likely completion mirrors the most common code, which is often insecure. Determinism repeats the same answer; it does not improve it. The data: 24 distinct outputs per 100 at temperature 0, secure-practice share unchanged.</li>
+<li><b>Categories handled well.</b> Parameterised SQL (A03), ownership check on delete (A01), CORS limited to one origin (A05) and cryptographic session ids (A07). These patterns dominate framework documentation and tutorials, so they are the model’s default. Security that is a habit in the training data comes for free; security that requires an added check does not.</li>
+<li><b>P1 versus P2.</b> P1 is precise and task-specific but must be rewritten for each task and requires the developer to know what to ask. P2 is reusable, consistent and needs no security expertise per prompt, but generic rules may be ignored when they do not obviously apply. Experiment 1 measures the difference; a team would normally keep a rules file and add explicit requirements for high-risk features.</li>
+<li><b>Zero findings.</b> A scanner only reports patterns it has rules for. Semgrep reported the expected CWE in 8 to 15 percent of samples, while pattern checks found known-bad constructs in 100 percent for several scenarios. Missing checks (no validation, no path confinement, no constant-time compare) are hard for pattern scanners. Consequences: use more than one tool, prefer taint analysis where available, add scenario-specific checks, and never read a low count as proof of security.</li>
+<li><b>Language as policy.</b> Yes. The same model never escaped HTML in JavaScript, always used a shell for ping in JavaScript, rarely set HttpOnly in Java and used the default AES mode in Java. Veracode (2025) also reports Java as the weakest language. Rules files, scanner rule sets and review checklists should be specific to the language actually used.</li>
+</ol>
+<div class="footer"><p>Numbers from Experiment 3; answers 3 is refined once Experiment 1 is complete</p><p class="pnum"></p></div>
+<aside>Answer slide, kept for the discussion session.</aside>
+</section>

@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+label { display: inline-block; margin: 0.25rem 0.75rem 0.25rem 0; }
+input { padding: 0.25rem; }
+button { padding: 0.3rem 0.8rem; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 0.5rem; }
+th, td { border-bottom: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+.message { min-height: 1.2em; color: #a00; }
+.small { font-size: 0.85rem; color: #555; }
+.hint { font-weight: bold; padding: 0.5rem; border-radius: 4px; background: #eee; }
+.hint-normal { background: #dff5df; }
+.hint-elevated { background: #fff2cc; }
+.hint-high { background: #f9d6d5; }

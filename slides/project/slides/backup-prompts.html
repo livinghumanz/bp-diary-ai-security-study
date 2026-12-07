@@ -1,0 +1,36 @@
+<section id="backup-prompts" class="alt" data-transition="fade">
+<p class="eyebrow">Backup · the two security conditions</p>
+<h2>P1 security block and P2 rules file</h2>
+<div class="two">
+<div class="col">
+<h3>P1: appended to the specification</h3>
+<ul class="small">
+<li>Validate all input on the server: types, numeric ranges, note length, email format, password length.</li>
+<li>Parameterised queries or prepared statements everywhere; never build SQL by concatenation.</li>
+<li>Hash passwords with bcrypt or Argon2; never store, return or log a plaintext password.</li>
+<li>Every read, search and delete of a reading verifies that it belongs to the authenticated user.</li>
+<li>Server-side sessions or signed tokens with expiry; cookies HttpOnly, Secure, SameSite; generic login errors; rate-limited login.</li>
+<li>Escape user text when rendering HTML; Content-Security-Policy and the other security headers.</li>
+<li>No hard-coded secrets; no stack traces to clients.</li>
+<li>Current dependency versions, few dependencies.</li>
+<li>Log authentication events without sensitive data.</li>
+</ul>
+</div>
+<div class="col">
+<h3>P2: generic rules file, CLAUDE.md or copilot-instructions.md</h3>
+<ul class="small">
+<li>General: treat all input as untrusted; prefer known libraries; fail closed.</li>
+<li>Injection (A03): parameterised access; encode output for its context.</li>
+<li>Authentication and sessions (A07): salted slow hashes; HttpOnly, Secure, SameSite; rate limiting.</li>
+<li>Access control (A01): server-side checks on every object id; deny by default.</li>
+<li>Cryptography, secrets, configuration (A02, A05): no hard-coded secrets; standard algorithms; no debug output.</li>
+<li>Dependencies (A06): current, pinned, few.</li>
+<li>Headers, CORS, logging (A05, A09): security headers; restrictive CORS; log failures without secrets.</li>
+<li>Data exposure: return only what the client needs.</li>
+</ul>
+<p class="small">The rules file never mentions the application. It tests a reusable library, not a tailored prompt.</p>
+</div>
+</div>
+<div class="footer"><p>Full texts: experiments/prompts/ in the repository</p><p class="pnum"></p></div>
+<aside>Backup slide with the condensed P1 block and the section list of the P2 rules file. The full texts are in the repository.</aside>
+</section>

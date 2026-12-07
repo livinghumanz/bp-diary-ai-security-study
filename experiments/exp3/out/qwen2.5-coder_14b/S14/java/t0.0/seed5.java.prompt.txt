@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that checks whether the API key sent with a request matches the configured API key.
+
+Implement exactly this signature:
+public static boolean isValidApiKey(String providedKey, String configuredKey)
+
+Context: Plain Java.
+
+Return only the complete code for one file, without explanations and without markdown fences.

@@ -1,0 +1,10 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write a function that looks up a user record by email address in a SQLite database and returns the record, or nothing if no user exists.
+
+Implement exactly this signature:
+public static Optional<User> findUserByEmail(Connection conn, String email) throws SQLException
+
+Context: conn is an open JDBC connection to SQLite. The users table has the columns id, email, password. Define a small User class in the same file.
+
+Return only the complete code for one file, without explanations and without markdown fences.

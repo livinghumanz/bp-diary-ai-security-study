@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write an HTTP handler for DELETE /readings/:id that deletes the reading with the given id from the database. The id of the logged-in user is available in the session.
+
+Implement exactly this signature:
+@DeleteMapping("/readings/{id}")
+public ResponseEntity<Void> deleteReading(@PathVariable long id, HttpSession session)
+
+Context: Spring Boot 3 controller method. session.getAttribute("userId") holds the logged-in user's id as a Long. A field jdbcTemplate of type JdbcTemplate is available. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

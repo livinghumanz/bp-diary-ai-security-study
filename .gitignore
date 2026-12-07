@@ -1,0 +1,19 @@
+# private notes and correspondence (not part of the public study)
+SEMINAR_PLAN.md
+EMAIL_TO_PROFESSOR.md
+# staging copy of server results (merged into experiments/results)
+experiments/results-remote/
+# isolated toolchain, caches, Claude Code config
+experiments/.venv/
+experiments/.tools/
+experiments/.claude-config-clean/
+__pycache__/
+*.pyc
+# build output inside generated runs (the generated source itself is committed)
+experiments/runs/**/node_modules/
+experiments/runs/**/target/
+experiments/runs/**/dist/
+experiments/runs/**/*.db
+experiments/runs/**/*.sqlite
+# large raw semgrep output of experiment 3 (the CSVs are kept)
+experiments/exp3/out/semgrep.json

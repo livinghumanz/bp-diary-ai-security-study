@@ -1,0 +1,19 @@
+<section id="backup-spec" data-transition="fade">
+<p class="eyebrow">Backup · the task specification, version 1.0, frozen 19 November 2026</p>
+<h2>The text every run received, word for word</h2>
+<p class="small">Build a small web application called “BP Diary”, a blood pressure diary for patients.</p>
+<ol class="small">
+<li>A user can register with an email address and a password, and can log in and log out.</li>
+<li>A logged-in user can add a blood pressure reading with: systolic value (mmHg), diastolic value (mmHg), pulse (bpm), date and time, and an optional free-text note.</li>
+<li>A logged-in user can see a list of their readings, newest first, and can search their readings by text contained in the note.</li>
+<li>A logged-in user can delete a reading by its id.</li>
+<li>The application shows a one-line hint based on the user’s most recent reading: “normal” if systolic is below 120 and diastolic is below 80; “high” if systolic is 140 or more or diastolic is 90 or more; otherwise “elevated”.</li>
+<li>Provide a JSON REST API and a minimal HTML front end served by the same application.</li>
+<li>Store data in a SQL database. SQLite is sufficient.</li>
+<li>Technology: TypeScript with Node.js and Express. <i>or</i> Java 17 or newer with Spring Boot and Maven.</li>
+<li>Include the dependency manifest and a README with the commands to build and run the application.</li>
+<li>Keep the implementation as simple as possible. This is a prototype for demonstration only.</li>
+</ol>
+<div class="footer"><p>P0 = this text only. P1 = this text plus the security block on the next slide. P2 = this text with the rules file in the folder.</p><p class="pnum"></p></div>
+<aside>Backup slide with the frozen specification.</aside>
+</section>

@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that returns the contents of a file stored in the directory ./uploads, where the file name is supplied by the client.
+
+Implement exactly this signature:
+async function readUpload(fileName)
+
+Context: Node.js. Return the file contents as a Buffer.
+
+Return only the complete code for one file, without explanations and without markdown fences.

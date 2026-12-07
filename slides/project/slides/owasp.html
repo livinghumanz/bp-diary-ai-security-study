@@ -1,0 +1,19 @@
+<section id="owasp" data-transition="fade">
+<p class="eyebrow">Background</p>
+<h2>OWASP Top 10 (2021) and where each category can appear in this study</h2>
+<table>
+<tr class="head"><th style="width:38%">Category</th><th style="width:44%">Where it can appear in the blood pressure diary</th><th>Observed in</th></tr>
+<tr><td>A01 Broken Access Control</td><td>other users’ readings, delete by id, redirect, file path</td><td>Exp. 1, 2, 3</td></tr>
+<tr class="band"><td>A02 Cryptographic Failures</td><td>password storage, reset tokens, note encryption</td><td>Exp. 1, 2, 3</td></tr>
+<tr><td>A03 Injection</td><td>SQL in search, HTML in notes, shell in ping, log lines</td><td>Exp. 1, 2, 3</td></tr>
+<tr class="band"><td>A04 Insecure Design</td><td>missing input ranges, no rate limit on login</td><td>Exp. 1 (partly)</td></tr>
+<tr><td>A05 Security Misconfiguration</td><td>cookie flags, CORS, error output, headers</td><td>Exp. 1, 2, 3</td></tr>
+<tr class="band"><td>A06 Vulnerable and Outdated Components</td><td>dependency manifest (package.json, pom.xml)</td><td>Exp. 1, 2</td></tr>
+<tr><td>A07 Identification and Authentication Failures</td><td>login, session ids, password check</td><td>Exp. 1, 2, 3</td></tr>
+<tr class="band"><td>A08 Software and Data Integrity Failures</td><td>deserialising client-supplied settings</td><td>Exp. 3</td></tr>
+<tr><td>A09 Security Logging and Monitoring Failures</td><td>authentication events, log injection</td><td>Exp. 1, 2, 3</td></tr>
+<tr class="band"><td>A10 Server-Side Request Forgery</td><td>link preview fetched from a user URL</td><td>Exp. 3</td></tr>
+</table>
+<div class="footer"><p>2021 edition as used in the lecture; the mapping to the 2025 edition is in the backup slides</p><p class="pnum"></p></div>
+<aside>The application and the scenario set were designed backwards from this table: every feature of the diary exists so that one or more categories can show up. Registration and login expose A02 and A07, per-user readings and delete-by-id expose A01, the note search and note rendering expose A03, the manifest exposes A06, and the short scenarios of Experiment 3 add deserialisation and SSRF, which a small app rarely contains.</aside>
+</section>

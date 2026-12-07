@@ -1,0 +1,36 @@
+<section id="mitigation" class="alt" data-transition="fade">
+<p class="eyebrow">Mitigation</p>
+<h2>What works: say it, store it, scan it</h2>
+<div class="three">
+<div class="card">
+<h3>Secure prompt patterns</h3>
+<ul class="small">
+<li>Name the requirement: validation, parameterised queries, hashing, ownership checks, cookie flags.</li>
+<li>Name the standard: OWASP Top 10 categories, CWE ids.</li>
+<li>Ask for a second pass in which the model criticises and fixes its own output (Tony et al. 2025).</li>
+<li>Ask for tests that exercise each security requirement.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Prompt libraries and rules files</h3>
+<ul class="small">
+<li>CLAUDE.md, .github/copilot-instructions.md, Windsurf rules: generic secure-coding rules applied to every prompt.</li>
+<li>Versioned in the repository and reviewed like code.</li>
+<li>Public starting points: OWASP Cheat Sheet Series, github/awesome-copilot.</li>
+<li>Tested in this study as condition P2.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Scanners in the loop</h3>
+<ul class="small">
+<li>SonarQube in CI, Semgrep before commit, Trivy for dependencies.</li>
+<li>Zero findings means “not detected”, not “secure”: use more than one tool.</li>
+<li>Read generated code for absent checks: redirects, paths, URLs, ranges, timing.</li>
+<li>Language-specific rules: the weak spots differ between Java and JavaScript.</li>
+</ul>
+</div>
+</div>
+<p class="note">Prompting is necessary but not sufficient (Kharma et al. 2026). Pair it with a rules file, with scanning and with review.</p>
+<div class="footer"><p>Experiment 1 measures the first two columns; the third is the measurement setup of this study</p><p class="pnum"></p></div>
+<aside>Three layers. Say it: the prompt names the requirement and the standard, and asks the model to review its own output, which is the technique Tony et al. found most effective. Store it: a rules file in the repository applies the same rules to every prompt without the developer having to remember them. Scan it: more than one scanner, and a human reading for the checks that are missing rather than the code that is present, because missing checks are what the model gets wrong most consistently.</aside>
+</section>

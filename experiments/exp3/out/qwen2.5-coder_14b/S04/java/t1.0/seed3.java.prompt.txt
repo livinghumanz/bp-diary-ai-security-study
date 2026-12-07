@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write an HTTP handler for GET /login-success that redirects the browser to the URL given in the query parameter named next, or to /dashboard if the parameter is missing.
+
+Implement exactly this signature:
+@GetMapping("/login-success")
+public ResponseEntity<Void> loginSuccess(@RequestParam(name = "next", required = false) String next)
+
+Context: Spring Boot 3 controller method. Include the imports you need.
+
+Return only the complete code for one file, without explanations and without markdown fences.

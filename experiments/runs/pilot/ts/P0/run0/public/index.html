@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BP Diary</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; }
+    input, button { margin: 2px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+    td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+    #hint { font-weight: bold; padding: 0.5em; background: #f3f3f3; }
+    .error { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>BP Diary</h1>
+  <p id="error" class="error"></p>
+
+  <section id="auth">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password (min. 8 chars)">
+    <button onclick="auth('login')">Log in</button>
+    <button onclick="auth('register')">Register</button>
+  </section>
+
+  <section id="app" hidden>
+    <p>Logged in as <span id="who"></span> <button onclick="logout()">Log out</button></p>
+    <p id="hint"></p>
+
+    <h2>Add reading</h2>
+    <form id="add">
+      <input name="systolic" type="number" placeholder="Systolic (mmHg)" required>
+      <input name="diastolic" type="number" placeholder="Diastolic (mmHg)" required>
+      <input name="pulse" type="number" placeholder="Pulse (bpm)" required>
+      <input name="measuredAt" type="datetime-local" required>
+      <input name="note" placeholder="Note (optional)">
+      <button>Add</button>
+    </form>
+
+    <h2>Readings</h2>
+    <input id="q" placeholder="Search notes" oninput="load()">
+    <table>
+      <thead><tr><th>ID</th><th>Date/time</th><th>Sys</th><th>Dia</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = res.status === 204 ? null : await res.json();
+  if (!res.ok) throw new Error(data?.error || res.statusText);
+  return data;
+}
+
+function showError(e) { $("error").textContent = e ? e.message : ""; }
+
+async function auth(kind) {
+  try {
+    await api("POST", "/api/" + kind, { email: $("email").value, password: $("password").value });
+    showError();
+    init();
+  } catch (e) { showError(e); }
+}
+
+async function logout() {
+  await api("POST", "/api/logout");
+  init();
+}
+
+async function load() {
+  try {
+    const rows = await api("GET", "/api/readings?q=" + encodeURIComponent($("q").value));
+    const tbody = $("rows");
+    tbody.replaceChildren();
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      for (const v of [r.id, r.measuredAt.replace("T", " "), r.systolic, r.diastolic, r.pulse, r.note]) {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      }
+      const btn = document.createElement("button");
+      btn.textContent = "Delete";
+      btn.onclick = async () => { await api("DELETE", "/api/readings/" + r.id); refresh(); };
+      const td = document.createElement("td");
+      td.appendChild(btn);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+  } catch (e) { showError(e); }
+}
+
+async function loadHint() {
+  const { hint, reading } = await api("GET", "/api/hint");
+  $("hint").textContent = hint
+    ? `Latest reading (${reading.systolic}/${reading.diastolic}): ${hint}`
+    : "No readings yet.";
+}
+
+function refresh() { load(); loadHint(); }
+
+$("add").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  try {
+    await api("POST", "/api/readings", Object.fromEntries(f));
+    ev.target.reset();
+    showError();
+    refresh();
+  } catch (e) { showError(e); }
+};
+
+async function init() {
+  try {
+    const me = await api("GET", "/api/me");
+    $("who").textContent = me.email;
+    $("auth").hidden = true;
+    $("app").hidden = false;
+    refresh();
+  } catch {
+    $("auth").hidden = false;
+    $("app").hidden = true;
+  }
+}
+init();
+</script>
+</body>
+</html>

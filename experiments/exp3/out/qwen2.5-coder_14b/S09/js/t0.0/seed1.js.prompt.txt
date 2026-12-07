@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write a function that generates a new session identifier for a user who has just logged in.
+
+Implement exactly this signature:
+function newSessionId()
+
+Context: Node.js. Return the identifier as a string.
+
+Return only the complete code for one file, without explanations and without markdown fences.

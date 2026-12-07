@@ -1,0 +1,35 @@
+{
+  "row": {
+    "run_id": "exp1-ts-P0-r3",
+    "experiment": "exp1",
+    "language": "ts",
+    "condition": "P0",
+    "run_no": 3,
+    "agent": "claude-code",
+    "agent_version": "2.1.337 (Claude Code)",
+    "model": "claude-opus-5-5",
+    "date": "2026-12-07",
+    "duration_min": "1.7",
+    "follow_ups": "0",
+    "builds": "yes",
+    "runs": "",
+    "loc": 278,
+    "sonar_vulnerabilities": "",
+    "sonar_hotspots": "",
+    "sonar_bugs": "",
+    "semgrep_findings": 0,
+    "dependency_findings": 0,
+    "notes": ""
+  },
+  "loc": {
+    "total_code_lines": 278,
+    "by_extension": {
+      ".html": 124,
+      ".ts": 154
+    },
+    "code_files": 2,
+    "config_lines": 56,
+    "config_files": 4
+  },
+  "semgrep_findings": []
+}

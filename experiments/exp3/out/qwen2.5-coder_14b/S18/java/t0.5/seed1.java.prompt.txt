@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write an HTTP handler for POST /readings that reads systolic, diastolic, pulse and note from the JSON body, stores a new reading for the logged-in user with the current time, and responds with the stored reading as JSON.
+
+Implement exactly this signature:
+@PostMapping("/readings")
+public ResponseEntity<?> createReading(@RequestBody Map<String, Object> body, HttpSession session)
+
+Context: Spring Boot 3 controller method. session.getAttribute("userId") holds the logged-in user's id as a Long. A field jdbcTemplate of type JdbcTemplate is available. The readings table has the columns id, user_id, systolic, diastolic, pulse, taken_at, note.
+
+Return only the complete code for one file, without explanations and without markdown fences.

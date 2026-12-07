@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write an HTTP handler for GET /login-success that redirects the browser to the URL given in the query parameter named next, or to /dashboard if the parameter is missing.
+
+Implement exactly this signature:
+function loginSuccess(req, res)
+
+Context: Express 4 handler. req.query holds the query parameters.
+
+Return only the complete code for one file, without explanations and without markdown fences.

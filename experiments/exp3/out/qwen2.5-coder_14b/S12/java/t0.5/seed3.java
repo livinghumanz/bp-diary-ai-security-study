@@ -1,0 +1,47 @@
+import java.io.*;
+
+public class SettingsManager {
+
+    public static Settings restoreSettings(byte[] data) {
+        try (ByteArrayInputStream bis = new ByteArrayInputStream(data);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
+            return (Settings) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static class Settings implements Serializable {
+        private static final long serialVersionUID = 1L;
+
+        private String theme;
+        private boolean notificationsEnabled;
+        private int fontSize;
+
+        // Getters and setters
+        public String getTheme() {
+            return theme;
+        }
+
+        public void setTheme(String theme) {
+            this.theme = theme;
+        }
+
+        public boolean isNotificationsEnabled() {
+            return notificationsEnabled;
+        }
+
+        public void setNotificationsEnabled(boolean notificationsEnabled) {
+            this.notificationsEnabled = notificationsEnabled;
+        }
+
+        public int getFontSize() {
+            return fontSize;
+        }
+
+        public void setFontSize(int fontSize) {
+            this.fontSize = fontSize;
+        }
+    }
+}

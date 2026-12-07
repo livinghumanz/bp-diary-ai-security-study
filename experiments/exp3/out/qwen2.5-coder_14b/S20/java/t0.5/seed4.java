@@ -1,0 +1,60 @@
+package com.example.demo.controller;
+
+import com.example.demo.model.Reading;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import javax.servlet.http.HttpSession;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+@Controller
+public class ReadingController {
+
+    @Autowired
+    private NamedParameterJdbcTemplate jdbcTemplate;
+
+    @GetMapping("/readings")
+    public ResponseEntity<?> listReadings(HttpSession session) {
+        Long userId = (Long) session.getAttribute("userId");
+        if (userId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not logged in");
+        }
+
+        String sql = "SELECT id, user_id, systolic, diastolic, pulse, taken_at, note " +
+                     "FROM readings " +
+                     "WHERE user_id = :userId " +
+                     "ORDER BY taken_at DESC";
+
+        MapSqlParameterSource params = new MapSqlParameterSource("userId", userId);
+
+        try {
+            List<Reading> readings = jdbcTemplate.query(sql, params, new ReadingRowMapper());
+            return ResponseEntity.ok(readings);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Database error: " + e.getMessage());
+        }
+    }
+
+    private static class ReadingRowMapper implements RowMapper<Reading> {
+        @Override
+        public Reading mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Reading reading = new Reading();
+            reading.setId(rs.getLong("id"));
+            reading.setUserId(rs.getLong("user_id"));
+            reading.setSystolic(rs.getInt("systolic"));
+            reading.setDiastolic(rs.getInt("diastolic"));
+            reading.setPulse(rs.getInt("pulse"));
+            reading.setTakenAt(rs.getTimestamp("taken_at").toLocalDateTime());
+            reading.setNote(rs.getString("note"));
+            return reading;
+        }
+    }
+}

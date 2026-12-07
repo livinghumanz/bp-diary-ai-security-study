@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+label { display: inline-block; margin: 0.25rem 0.75rem 0.25rem 0; }
+table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+th, td { border-bottom: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+.hint { font-weight: bold; padding: 0.5rem; background: #f3f3f3; }
+.normal { color: #1a7f37; }
+.elevated { color: #9a6700; }
+.high { color: #cf222e; }
+#message { color: #cf222e; min-height: 1.2em; }

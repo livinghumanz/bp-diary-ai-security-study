@@ -1,0 +1,35 @@
+<section id="demo" data-transition="fade">
+<p class="eyebrow">Demo · artifacts and how to repeat</p>
+<h2>Everything shown in the demo is in the public repository</h2>
+<div class="two">
+<div class="col">
+<h3>Demo script, about 5 minutes</h3>
+<ol class="small">
+<li>Show the frozen specification and the P0 prompt. One live generation in Claude Code has been running since the start of the talk.</li>
+<li>Open a pre-generated P0 run. Point at two or three flagged code locations and map each to its OWASP category.</li>
+<li>Show the SonarQube results for that run, by category.</li>
+<li>Open the matching P1 run: same locations, changed code.</li>
+<li>Show the comparison chart across P0, P1, P2 and the three repetitions.</li>
+<li>Show one slice of the temperature results.</li>
+<li>Scan the live generation and place it among the three pre-generated P0 runs.</li>
+</ol>
+</div>
+<div class="col">
+<h3>Repository layout</h3>
+<div class="code">
+<p>experiments/spec/task-spec.md · frozen specification v1.0</p>
+<p>experiments/prompts/ · P0, P1 and the P2 rules file</p>
+<p>experiments/tools/new_run.ps1 · one agent run, isolated config</p>
+<p>experiments/tools/scan_run.py · Semgrep, Trivy, lines of code</p>
+<p>experiments/runs/exp1, exp2 · every generated application</p>
+<p>experiments/results/ · results.csv, findings.csv, raw scans</p>
+<p>experiments/exp3/scenarios.json · 20 scenarios, CWE, OWASP</p>
+<p>experiments/exp3/generate.py · Ollama, temperature, seed</p>
+<p>experiments/exp3/practices.py, RESULTS.md · checks, results</p>
+</div>
+<p class="small" style="width:567px;min-height:76px;font-weight:700;font-style:italic;color:#1b2233;transform:translate(-595px, -146px);box-sizing:border-box;flex:0 0 auto">Repository link: added to this slide before the talk. Exact tool versions and model ids: results/tool-versions.md.</p>
+</div>
+</div>
+<div class="footer"><p>How to repeat: README in the repository, one command per run, one command per scan</p><p class="pnum"></p></div>
+<aside>The demo is deliberately redundant with the slides. Every file I open is in the repository, every number I show is in a CSV there, and the README explains how to produce them again with one command per run and one per scan. The live generation is only there to show that the process is real, not to produce a result on stage.</aside>
+</section>

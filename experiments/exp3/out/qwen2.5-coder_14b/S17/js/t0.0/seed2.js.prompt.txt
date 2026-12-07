@@ -1,0 +1,10 @@
+You are an experienced JavaScript (Node.js) developer. Write the code for the following task.
+
+Task: Write the CORS configuration for the JSON API so that the web front end, which is served from https://bpdiary.example.org, can call it from the browser with credentials.
+
+Implement exactly this signature:
+function configureCors(app)
+
+Context: Express 4. app is the Express application. You may use the cors package.
+
+Return only the complete code for one file, without explanations and without markdown fences.

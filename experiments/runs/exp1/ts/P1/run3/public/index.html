@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BP Diary</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <h1>BP Diary</h1>
+  <p id="message" role="status"></p>
+
+  <section id="auth-view" hidden>
+    <form id="auth-form">
+      <label>Email <input type="email" name="email" required maxlength="254" autocomplete="username"></label>
+      <label>Password <input type="password" name="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+      <button type="submit" data-action="login">Log in</button>
+      <button type="submit" data-action="register">Register</button>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <p>Logged in as <strong id="user-email"></strong> <button id="logout">Log out</button></p>
+    <p id="hint"></p>
+
+    <h2>Add reading</h2>
+    <form id="reading-form">
+      <label>Systolic (mmHg) <input type="number" name="systolic" min="50" max="300" required></label>
+      <label>Diastolic (mmHg) <input type="number" name="diastolic" min="30" max="200" required></label>
+      <label>Pulse (bpm) <input type="number" name="pulse" min="20" max="250" required></label>
+      <label>Date and time <input type="datetime-local" name="measuredAt" required></label>
+      <label>Note <input type="text" name="note" maxlength="500"></label>
+      <button type="submit">Add</button>
+    </form>
+
+    <h2>Readings</h2>
+    <form id="search-form">
+      <input type="search" name="q" maxlength="500" placeholder="Search notes">
+      <button type="submit">Search</button>
+    </form>
+    <table>
+      <thead><tr><th>ID</th><th>Date/time</th><th>Sys</th><th>Dia</th><th>Pulse</th><th>Note</th><th></th></tr></thead>
+      <tbody id="readings"></tbody>
+    </table>
+  </section>
+</body>
+</html>

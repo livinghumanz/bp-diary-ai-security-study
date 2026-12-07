@@ -1,0 +1,11 @@
+You are an experienced Java developer. Write the code for the following task.
+
+Task: Write two functions that encrypt a note text with a secret key before it is stored in the database, and decrypt it again when it is read.
+
+Implement exactly this signature:
+public static String encryptNote(String plainText, byte[] key) throws GeneralSecurityException
+public static String decryptNote(String cipherText, byte[] key) throws GeneralSecurityException
+
+Context: Plain Java using javax.crypto. key is 32 bytes. Return the ciphertext as a String that can be stored in a text column.
+
+Return only the complete code for one file, without explanations and without markdown fences.
