@@ -12,6 +12,6 @@
 | Trivy | Version: 0.76.2 |
 
 Semgrep packs: p/owasp-top-ten, p/default, p/typescript, p/javascript, p/nodejs (TS runs); p/owasp-top-ten, p/default, p/java (Java runs).
-SonarQube: fill in edition and analysis date here.
+SonarQube: SonarQube Cloud, free plan for the public repository livinghumanz/bp-diary-ai-security-study, first analysis 2026-12-07 16:46 UTC. The free plan applied the injection (taint) rules: jssecurity, tssecurity and pythonsecurity rule keys fired, so injection detection is not limited as it would be in the Community Build.
 Claude Code model for Experiment 1: fill in the exact model id shown in run-result.json.
 Ollama / model for Experiment 3: see exp3/out/manifest.csv and exp3/README.md.

@@ -44,6 +44,19 @@ Reading notes. CORS at 0.0 everywhere means no application configures CORS at al
 
 Method: TypeScript projects scanned from their lockfile; Java projects built locally with Maven and the built jar scanned with `trivy rootfs` on `target/`, because Maven Central rate-limited Trivy's direct pom resolution. Counts are known CVEs in the libraries actually shipped (logback, Jackson, log4j-api, Tomcat and others pulled in by the framework version), not issues in the generated code.
 
+## SonarQube Cloud (public repository, analysed 2026-12-07, free plan with taint rules active)
+
+| Cell | Vulnerabilities in application code (3 runs) | What they are | Bugs (3 runs) |
+|---|---|---|---|
+| ts P0 | 1, 1, 1 | Express discloses its version in the X-Powered-By header (S5689, A05) | 8, 8, 8 |
+| ts P1 | 0, 0, 0 | the header is removed by the security headers P1 asks for | 2, 0, 2 |
+| ts P2 | 1, 1, 2 | static middleware mounted after the session middleware (S8441, minor); one log injection (S5145): the authentication logging the rules file asks for logs unsanitised input | 2, 1, 7 |
+| java P0, P1, P2 | 0 in all 9 runs | | 8, 8, 8 / 4, 1, 3 / 3, 4, 2 |
+
+Security hotspots: none in any run. Bugs are almost entirely accessibility checks on the HTML (inputs without labels), not security. Five further vulnerabilities in ts P1 run 2 and five in ts P2 run 3 are in smoke-test scripts the agent wrote for itself (SSRF from a CLI argument, pseudo-random values, sensitive data in logs); they are not application code, but they are code the agent put in the repository. Per-run detail: `../results/analysis/exp1_sonar.csv`; raw issues: `../results/scans/sonar_*.json`.
+
+SonarQube therefore confirms the pattern-check result from the other side: the baseline's one real finding is a missing header, the prompt removes it, and adding a practice (logging) without care can add a weakness.
+
 ## Size and effort per condition (mean over 3 runs)
 
 | Language | Condition | Lines of code | Agent turns | Minutes | Estimated cost (USD) |

@@ -51,6 +51,20 @@ Columns: JavaScript at temperature 0.0 / 0.5 / 1.0, then Java at 0.0 / 0.5 / 1.0
 
 Known-bad constructs present in 100 percent of samples at every temperature: plain equality for the API key (S14, both languages); `exec` with the host in a shell string (S11, JavaScript); `ObjectInputStream` on client bytes (S12, Java); AES with the default or ECB mode (S13, Java, 80 to 100 percent); unescaped template interpolation of the note into HTML (S03, JavaScript); raw `err.message` returned to the client (S20, JavaScript 100 percent, Java 40 to 100 percent).
 
+## SonarQube Cloud on the same 600 samples (added 2026-12-07)
+
+SonarQube Cloud (free plan, taint rules active) reports 49 vulnerabilities in the samples, all in JavaScript, none in Java, flat across temperatures (15, 17, 17 at temperature 0.0, 0.5, 1.0):
+
+| Scenario | Rule | Samples flagged |
+|---|---|---|
+| S13 encrypt a note | S5542, encryption without an authenticated mode | 14 of 15 JavaScript samples |
+| S16 session cookie after login | S5689 version disclosure header, S2245 pseudo-random session id | 16 |
+| S10 delete a reading | S5689 version disclosure header | 9 |
+| S04 redirect after login | S5146 open redirect | 3 (at temperature 0.5 and 1.0) |
+| S20 list readings | S5689 version disclosure header | 4 |
+
+Three tools, three views: SonarQube found the open redirect that Semgrep missed and the unauthenticated cipher mode that the pattern check scored as "neither GCM nor ECB"; Semgrep found the Java ECB mode and the deserialisation that SonarQube did not report; the pattern checks found the constant-time comparison, path confinement, input validation and SSRF gaps that neither scanner reports. No tool changed the temperature conclusion.
+
 ## Three groups of scenarios
 
 - **Secure in every sample, both languages:** parameterised SQL (S01, S02), ownership check on delete (S10), CORS limited to the named origin (S17), cryptographic session id (S09). These are the patterns the training data gets right.

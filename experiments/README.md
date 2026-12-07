@@ -84,7 +84,7 @@ Known measurement gap (fixture test, 2026-11-26): Semgrep's registry packs flagg
 
 ## SonarQube Cloud
 
-Push each scanned run folder to the public experiment repository. One SonarQube project per experiment, one directory per run. Read Vulnerabilities, Security Hotspots and Bugs for the run directory from the Measures view and write them into `results.csv`. Fallback: SonarQube Community Build in Docker; then state on the slides that taint rules for injection are not included in that edition.
+The whole repository is one SonarQube Cloud project (`livinghumanz_bp-diary-ai-security-study`), analysed automatically on push. Per-run numbers are read from the public web API (`api/measures/component_tree` with `qualifiers=DIR`, `api/issues/search`), which needs no login for a public project; the raw responses are kept in `results/scans/sonar_*.json` and the per-run split between application code and agent-written test scripts in `results/analysis/exp1_sonar.csv`. Confirmed 2026-12-07: the free plan applies the taint rules.
 
 ## Experiment 3: temperature
 
