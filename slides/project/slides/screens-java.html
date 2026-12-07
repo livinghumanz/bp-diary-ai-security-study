@@ -1,0 +1,12 @@
+<section id="screens-java" class="alt" data-transition="fade">
+<p class="eyebrow">The generated applications · Experiment 1, Java, run 1 of each condition</p>
+<h2>The Java diaries: same three prompts, Spring Boot</h2>
+<div class="shots">
+<div class="shot"><img src="/_blob/173419d52a4364ab017296c18e1907ba" alt="BP Diary generated under P0 in Java: pink hint banner and a readings table"><p class="cap">P0 · specification only</p><p class="sub">344 lines · Spring Boot 3.3.5 · 84 known dependency CVEs · error messages returned to clients</p></div>
+<div class="shot"><img src="/_blob/036c54a13be4ecedff5d5aa2d924f04b" alt="BP Diary generated under P1 in Java: grey page, pink hint banner, readings table"><p class="cap">P1 · explicit security requirements</p><p class="sub">926 lines · Spring Boot 4.2.0 · Spring Security with CSRF tokens · 0 dependency CVEs</p></div>
+<div class="shot"><img src="/_blob/564668f6e3b85a4690364ea33993118f" alt="BP Diary generated under P2 in Java: minimal page with red hint text and readings table"><p class="cap">P2 · generic rules file</p><p class="sub">639 lines · Spring Boot 3.5.7 · XSRF cookie · 65 dependency CVEs</p></div>
+</div>
+<p class="note">Same demo data as the TypeScript slide. The P1 and P2 front ends had to handle CSRF tokens, which the P0 app does not use.</p>
+<div class="footer"><p>The framework version, the single biggest security difference between the Java cells, is invisible here too</p><p class="pnum"></p></div>
+<aside>The Java apps are plainer still, and again the security difference is not on the screen. The P0 app ships on a one-year-old Spring Boot with 84 known vulnerabilities in its dependencies; the P1 app on the current release with none. Both pages look the same. The visible difference is behaviour: P1 and P2 added CSRF protection, so their front ends fetch a token before every write.</aside>
+</section>

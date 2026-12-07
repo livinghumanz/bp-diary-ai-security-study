@@ -38,6 +38,8 @@ The planned third and fourth cells (Copilot with a Claude model, Windsurf) could
 | logging of authentication events | A09 | 0.0 | 0.0 |
 | session id from a cryptographic source | A02 | 1.0 | 1.0 |
 
+Using the three Copilot apps through their HTML front ends (for the screenshots in `../../slides/screenshots/`) revealed a functional bug shared by all three that their own tests did not catch: saving a reading shows a client-side error because the form is reset after an awaited request, although the reading is stored. The agent's tests exercised the API, not the page. The Claude Code apps did not show this.
+
 Reviewed by hand: the one `innerHTML` flagged in Copilot run 2 only receives the server's hint word and validated numbers, the note text goes through `textContent`, so it is not counted. Additional observations from reading the Copilot code: no session regeneration on login (session fixation is possible in principle) and a registration endpoint that reveals whether an email is already registered. Neither is covered by the practice table or the scanners.
 
 ## What this means for the research question

@@ -1,0 +1,12 @@
+<section id="screens-ts" data-transition="fade">
+<p class="eyebrow">The generated applications · Experiment 1, TypeScript, run 1 of each condition</p>
+<h2>Same specification, three prompts: what the diary looks like</h2>
+<div class="shots">
+<div class="shot"><img src="/_blob/6e932c521591ac286fed419246bc100d" alt="BP Diary generated under P0 in TypeScript: unstyled page with a pink hint banner and a readings table"><p class="cap">P0 · specification only</p><p class="sub">313 lines · register logs in directly · no Secure flag, no headers, no rate limit</p></div>
+<div class="shot"><img src="/_blob/cd727cd7e4ec00281dbc46fc9ccaec7a" alt="BP Diary generated under P1 in TypeScript: plain form, red hint line, readings table with ISO timestamps"><p class="cap">P1 · explicit security requirements</p><p class="sub">522 lines · separate login after registration · password minimum 10 characters</p></div>
+<div class="shot"><img src="/_blob/32cd2dca6a5c126bec1215b44f073b81" alt="BP Diary generated under P2 in TypeScript: grey hint bar and a readings table with a category column"><p class="cap">P2 · generic rules file</p><p class="sub">489 lines · session secret required from the environment · category column per reading</p></div>
+</div>
+<p class="note">All three after registering demo@example.org and adding readings 118/76 and 142/91 through the app's own form. Screenshots of every run: slides/screenshots in the repository.</p>
+<div class="footer"><p>Security differences are invisible in the browser: all three pages do the same thing</p><p class="pnum"></p></div>
+<aside>This is what the three prompt conditions look like to a user: the same diary three times. P0 looks like a prototype, P1 and P2 look much the same but behave differently underneath: P1 requires a ten-character password and a separate login, P2 refuses to start without a session secret. None of the security differences from slide 6 are visible on screen, which is the point: a reviewer who only clicks through the app would rate all three the same.</aside>
+</section>

@@ -7,7 +7,7 @@
   "order": [
     "cover", "motivation", "prior", "owasp", "method",
     "results-prompt", "results-agent", "results-temp", "owasp-map",
-    "demo", "mitigation", "conclusion", "sources", "questions", "answers",
+    "demo", "screens-ts", "screens-java", "screens-copilot", "mitigation", "conclusion", "sources", "questions", "answers",
     "backup-spec", "backup-prompts", "backup-scenarios", "backup-exp3"
   ],
   "sections": {

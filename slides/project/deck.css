@@ -91,3 +91,9 @@ section.dark .footer p { color: var(--on-dark-muted); }
 .small { font-size: 24px; }
 .qlist li { margin-bottom: 18px; }
 .draft { background: var(--accent-fill); color: var(--ink); font-size: 24px; font-weight: 600; padding: 6px 16px; border-radius: 8px; align-self: flex-start; }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.shot { display: flex; flex-direction: column; gap: 8px; }
+.shot img { width: 528px; height: 330px; object-fit: contain; background: #FFFDF8; border: 2px solid var(--line); border-radius: 8px; }
+.shot .cap { font-size: 24px; color: var(--ink); font-weight: 600; }
+.shot .sub { font-size: 24px; color: var(--muted); }
