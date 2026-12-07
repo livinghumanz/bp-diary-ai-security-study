@@ -1,9 +1,9 @@
 {
   "v": 5,
-  "createdOnFiles": {"v": 1, "at": "2026-12-04T23:37:42Z"},
+  "createdOnFiles": {"v": 1, "at": "2026-12-07T17:45:07Z"},
   "lists": "css",
   "format": {"v": 1, "shared": ["project/deck.css"]},
-  "title": "Building Software with AI: How Secure Is It?",
+  "title": "Building Software with AI: How Secure Is It? (v0.2)",
   "order": [
     "cover", "motivation", "prior", "owasp", "method",
     "results-prompt", "results-agent", "results-temp", "owasp-map",
