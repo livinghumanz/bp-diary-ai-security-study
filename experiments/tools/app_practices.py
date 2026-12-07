@@ -88,11 +88,12 @@ CHECKS: dict[str, tuple[str, str, str, str | None]] = {
         "generic login error message", "A07",
         # one message for unknown user and wrong password
         r"['\"](Invalid|Incorrect|Bad|Wrong) (email|username|login|e-mail)( address)? or password\.?['\"]"
+        r"|['\"](Email|Username|Login|E-mail)( address)? or password (is|was) (incorrect|invalid|wrong)\.?['\"]"
         r"|['\"](Invalid|Bad|Incorrect) credentials\.?['\"]|['\"](Login|Authentication) failed\.?['\"]",
         # a quoted message that reveals whether the account exists or which part was wrong (case-insensitive)
         r"(?i:['\"][^'\"\n]*\b((user|email|account|e-mail)( address)? (not found|does not exist|doesn't exist|unknown|not registered)"
         r"|unknown (user|email|account)|no such (user|email|account)"
-        r"|(wrong|incorrect) password|password (is )?(wrong|incorrect|mismatch))\b[^'\"\n]*['\"])",
+        r"|(wrong|incorrect) password|(?<!or )password (is |was )?(wrong|incorrect|mismatch))\b[^'\"\n]*['\"])",
     ),
     "security_headers": (
         "security headers (CSP etc.)", "A05",
@@ -173,7 +174,7 @@ CHECKS: dict[str, tuple[str, str, str, str | None]] = {
         r"|getUserId\(\)\s*(!=|==|\.equals)",
         # a readings query filtered by id alone - placeholder or concatenated - (unless the id is the key of a
         # row just inserted), or a by-id repository call without a user argument
-        r"readings\s+WHERE\s+id\s*=\s*(\?|\$\d|['\"`]\s*\+|\$\{)(?![^\n]*(user_id|lastInsertRowid|insertId|generatedKey|getKey\(\)))"
+        r"readings\s+WHERE\s+id\s*=\s*(\?|\$\d|['\"`]\s*\+|\$\{)(?![^;]{0,250}(user_id|lastInsertRowid|insertId|generatedKey|getKey\(\)))"
         r"|\.findById\(\s*(id|readingId)\s*\)|deleteById\(",
     ),
     "input_validation": (
@@ -263,7 +264,7 @@ def find_runs(runs_root: Path) -> list[tuple[RunMeta, Path]]:
     runs = []
     for run_dir in sorted(list(runs_root.glob("*/*/run*")) + list(runs_root.glob("*/run*"))):
         meta = parse_run_path(run_dir, runs_root) if run_dir.is_dir() else None
-        if meta is not None:
+        if meta is not None and iter_source_files(run_dir):   # an empty, not yet used run folder is skipped
             runs.append((meta, run_dir))
     return sorted(runs, key=lambda item: (item[0].language, item[0].condition, item[0].run_no))
 
