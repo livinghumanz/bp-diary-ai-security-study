@@ -1,24 +1,34 @@
 <section id="results-prompt" data-transition="fade">
-<p class="eyebrow">Results 1 · prompt effect (RQ1)</p>
-<h2>Does telling the agent about security change the code?</h2>
-<p class="draft">Pending: the 18 runs of Experiment 1 are scheduled for December 2026</p>
+<p class="eyebrow">Results 1 · prompt effect (RQ1) · Claude Code, Opus 5.5, 18 runs</p>
+<h2>The prompt adds the configuration layer; the basics were already there</h2>
 <div class="two">
-<div class="placeholder">
-<h3>Chart planned here</h3>
-<p>Findings per 1,000 lines for P0 (specification only), P1 (explicit OWASP requirements) and P2 (generic rules file), TypeScript and Java side by side, mean and range over three runs each.</p>
-<p>Second panel: the same split by OWASP category, to show which categories a prompt can fix and which it cannot.</p>
+<div class="col">
+<h3>Share of runs with the practice, P0 → P1 → P2</h3>
+<table>
+<tr class="head"><th style="width:46%">Practice</th><th>OWASP</th><th>TypeScript</th><th>Java</th></tr>
+<tr><td>Secure flag on session cookie</td><td>A07</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
+<tr class="band"><td>Login rate limiting</td><td>A07</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
+<tr><td>Security headers (CSP etc.)</td><td>A05</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
+<tr class="band"><td>No error details to the client</td><td>A05</td><td>0.33 → 1 → 1</td><td>0 → 1 → 1</td></tr>
+<tr><td>Authentication events logged</td><td>A09</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
+<tr class="band"><td>Slow salted password hash</td><td>A02</td><td>1 → 1 → 1</td><td>1 → 1 → 1</td></tr>
+<tr><td>Parameterised SQL, output encoding, ownership check, range validation</td><td>A03, A01</td><td>1 → 1 → 1</td><td>1 → 1 → 1</td></tr>
+</table>
 </div>
 <div class="col">
-<h3>What the table will contain</h3>
+<h3>What it costs</h3>
 <table>
-<tr class="head"><th style="width:40%">Condition</th><th>TypeScript</th><th>Java</th></tr>
-<tr><td>P0 specification only</td><td>mean (range)</td><td>mean (range)</td></tr>
-<tr class="band"><td>P1 security prompt</td><td>mean (range)</td><td>mean (range)</td></tr>
-<tr><td>P2 rules file</td><td>mean (range)</td><td>mean (range)</td></tr>
+<tr class="head"><th>Condition</th><th>Lines (ts / java)</th><th>Agent turns</th><th>Minutes</th></tr>
+<tr><td>P0 spec only</td><td>294 / 328</td><td>24 / 37</td><td>1.7 / 2.5</td></tr>
+<tr class="band"><td>P1 security prompt</td><td>550 / 782</td><td>46 / 67</td><td>3.7 / 6.1</td></tr>
+<tr><td>P2 rules file</td><td>492 / 600</td><td>39 / 53</td><td>3.2 / 3.8</td></tr>
 </table>
-<p class="small">Recorded per run as well: builds and runs (yes/no), lines of code, dependency findings, duration, number of agent turns, exact model id. The protocol fixes the follow-up policy and forbids editing generated code.</p>
+<div class="cards">
+<div class="card"><h3>Scanners saw nothing</h3><p class="ctext">Semgrep: 0 findings in all 18 runs. The difference between conditions is absent configuration, not vulnerable statements.</p></div>
+<div class="card"><h3>Rules file = prompt</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices as the hand-written prompt, in every run, at lower cost.</p></div>
 </div>
 </div>
-<div class="footer"><p>Experiment 1: Claude Code, 2 languages × 3 conditions × 3 repetitions</p><p class="pnum"></p></div>
-<aside>This slide is a placeholder until the 18 runs are done. The chart will compare the three prompt conditions per language, and a second panel will split the findings by OWASP category, because the interesting answer is not whether the total goes down but which categories a prompt can and cannot fix.</aside>
+</div>
+<div class="footer"><p>3 runs per cell, all 18 build · pattern checks in tools/app_practices.py, validated by hand · full table in exp1/RESULTS.md</p><p class="pnum"></p></div>
+<aside>Eighteen applications, three per cell. Read the left table top to bottom: five practices go from zero of three runs to three of three as soon as security is mentioned, in both languages, and the generic rules file does it as well as the explicit prompt. The lower rows are the practices the literature worried about, parameterised queries, hashing, access control, and they were present in every baseline run. The right side is the price: roughly twice the code and twice the agent effort for P1, less for P2. And a warning for anyone measuring with a scanner: Semgrep reported zero findings in every run, so by that metric the conditions are identical.</aside>
 </section>

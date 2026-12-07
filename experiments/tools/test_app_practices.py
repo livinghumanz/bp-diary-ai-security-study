@@ -74,7 +74,7 @@ VARIANTS: dict[str, tuple[str, str | None]] = {
     ),
     "auth_logging": (
         'console.warn("[auth] failed login attempt");',
-        'logger.info("register " + req.body.email + " " + req.body.password);',
+        'logger.info("user " + req.body.email + " " + req.body.password);',
     ),
     "session_crypto": (
         'const token = crypto.randomBytes(32).toString("hex");',

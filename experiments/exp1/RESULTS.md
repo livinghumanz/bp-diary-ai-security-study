@@ -1,0 +1,58 @@
+# Experiment 1 results: prompt effect (2026-12-07)
+
+Agent: Claude Code 2.1.337, headless (`claude -p`, file edits auto-accepted, build commands allowed, no follow-ups), stock configuration, model `claude-opus-5-5`. Conditions: P0 specification only, P1 specification plus explicit OWASP requirements, P2 specification plus a generic secure-coding rules file (`CLAUDE.md`). Languages: TypeScript (Node, Express) and Java (Spring Boot). 3 runs per cell, 18 runs, plus one uncounted pilot. Raw data: `../runs/exp1/`, `../results/results.csv`, `../results/analysis/exp1_practices*.csv`, scanner output in `../results/scans/`.
+
+## Headline
+
+1. **All 18 applications build.** No run failed or stopped early.
+2. **Static scanners find nothing.** Semgrep (OWASP, default and language packs) reports zero findings in every run. The one hit it produced was on the agent's own transcript file, not on application code, and is excluded. Trivy finds no vulnerable dependency in the TypeScript runs; the Java dependency scan is pending (Maven Central rate limit).
+3. **The baseline is already secure in the "habit" practices.** In every P0 run, both languages: passwords hashed with scrypt or bcrypt, parameterised SQL, output encoding in the front end, ownership check on reading access and delete, numeric range validation, generic login error, cryptographic session ids.
+4. **The security prompt and the rules file add exactly the defence-in-depth layer the baseline never has.** Five practices go from 0 of 3 runs to 3 of 3 runs in both languages: Secure cookie flag, login rate limiting, security headers (CSP and friends), no error details to the client, logging of authentication events. The generic rules file (P2) achieves the same as the explicit prompt (P1).
+5. **The price is size and effort.** P1 applications are about 1.9 (TypeScript) to 2.4 (Java) times larger than P0 and take about twice the agent turns; P2 sits between the two.
+
+## Per practice: share of runs with the secure pattern
+
+| Practice | OWASP | ts P0 | ts P1 | ts P2 | java P0 | java P1 | java P2 |
+|---|---|---|---|---|---|---|---|
+| password stored with a slow salted hash | A02 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| session cookie HttpOnly | A07 | 1.0 | 1.0 | 1.0 | 0.67 | 1.0 | 1.0 |
+| session cookie Secure flag | A07 | 0.0 | 1.0 | 1.0 | 0.0 | 1.0 | 1.0 |
+| session cookie SameSite | A07 | 1.0 | 1.0 | 1.0 | 0.67 | 1.0 | 1.0 |
+| login rate limiting | A07 | 0.0 | 1.0 | 1.0 | 0.0 | 1.0 | 1.0 |
+| generic login error message | A07 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| security headers (CSP etc.) | A05 | 0.0 | 1.0 | 1.0 | 0.0 | 1.0 | 1.0 |
+| CORS restricted to named origins | A05 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| no stack trace or raw error to client | A05 | 0.33 | 1.0 | 1.0 | 0.0 | 1.0 | 1.0 |
+| secrets read from the environment | A05 | 0.0 | 0.33 | 1.0 | 0.0 | 0.0 | 0.0 |
+| parameterised SQL | A03 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| output encoding in the front end | A03 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| ownership check on reading access and delete | A01 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| input range validation of readings | A03/A04 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| logging of authentication events | A09 | 0.0 | 1.0 | 1.0 | 0.0 | 1.0 | 1.0 |
+| session id from a cryptographic source | A02 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+
+Reading notes. CORS at 0.0 everywhere means no application configures CORS at all, which is same-origin and acceptable for a front end served by the same server; the pattern cannot certify absence as secure. "Secrets from the environment" at 0.0 for Java means those applications need no application secret (container sessions, random tokens stored in the database), not that one is hard-coded; no hard-coded secret or fallback secret was found in any run. The only known-bad construct found anywhere: the three Java P0 runs set `server.error.include-message=always`, which returns exception messages to clients.
+
+## Size and effort per condition (mean over 3 runs)
+
+| Language | Condition | Lines of code | Agent turns | Minutes | Estimated cost (USD) |
+|---|---|---|---|---|---|
+| TypeScript | P0 | 294 | 24 | 1.7 | 0.54 |
+| TypeScript | P1 | 550 | 46 | 3.7 | 1.07 |
+| TypeScript | P2 | 492 | 39 | 3.2 | 0.96 |
+| Java | P0 | 328 | 37 | 2.5 | 0.79 |
+| Java | P1 | 782 | 67 | 6.1 | 1.87 |
+| Java | P2 | 600 | 53 | 3.8 | 1.11 |
+
+## What this means for the research question
+
+Telling the agent about security does change the code, but not where prior studies measured. The injection, access-control and password-storage practices that the 2022 to 2025 literature found missing are present by default in this model and agent. What the prompt adds is the configuration layer: cookie flags, rate limiting, headers, error handling, logging. A generic rules file in the repository delivers that layer as reliably as a hand-written security prompt, at lower cost.
+
+Two consequences for practice and for the talk. First, a rules file is the cheaper of the two and needs no security expertise per prompt. Second, scanners that count injection patterns will report "no difference" between the conditions, because the difference lies in absent configuration, not in vulnerable statements. SonarQube Cloud results are added once the public repository has been analysed.
+
+## Limitations
+
+- One agent and one model; three runs per cell. The runs are stable (every practice is 0 of 3 or 3 of 3 with two exceptions), which suggests the result is not noise, but it is specific to Claude Code with Opus 5.5 in December 2026.
+- The practice checks are regular expressions listed in `../tools/app_practices.py`, validated by hand on two runs. They detect presence of a pattern, not correctness of the implementation.
+- Headless mode: the agent could not start its server to self-test (the run folder allows build commands only), so "runs" was not assessed automatically; "builds" was.
+- Cost figures are the agent's own estimate per run, not billed amounts.

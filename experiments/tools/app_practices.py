@@ -99,7 +99,7 @@ CHECKS: dict[str, tuple[str, str, str, str | None]] = {
         # helmet, an explicit CSP / nosniff / frame header, or Spring Security's headers() customizer (unless
         # it only disables the headers)
         r"\bhelmet\b|Content-Security-Policy|contentSecurityPolicy|X-Content-Type-Options|X-Frame-Options"
-        r"|frameOptions\(|\.headers\(\s*\w+\s*->\s*(?!\w+\.disable\(\))",
+        r"|frameOptions\(|\.headers\(\s*\w+\s*->(?!\s*\w+\.disable\(\))",
         # headers disabled wholesale or CSP switched off
         r"headers\(\s*\w+\s*->\s*\w+\.disable\(\)\s*\)|contentSecurityPolicy:\s*false",
     ),
@@ -171,9 +171,9 @@ CHECKS: dict[str, tuple[str, str, str, str | None]] = {
         r"|\.(user_id|userId|ownerId|owner)\s*(!==|!=|===|==)\s*(req\.|session|user|current|me\b|auth|principal|ctx)"
         r"|\.(user_id|userId|ownerId)\(\)\s*(!=|==)\s*(userId|user|current|principal)"
         r"|getUserId\(\)\s*(!=|==|\.equals)",
-        # a readings query filtered by id alone (unless the id is the key of a row just inserted), or a by-id
-        # repository call without a user argument
-        r"readings\s+WHERE\s+id\s*=\s*\?(?![^\n]*(user_id|lastInsertRowid|insertId|generatedKey|getKey\(\)))"
+        # a readings query filtered by id alone - placeholder or concatenated - (unless the id is the key of a
+        # row just inserted), or a by-id repository call without a user argument
+        r"readings\s+WHERE\s+id\s*=\s*(\?|\$\d|['\"`]\s*\+|\$\{)(?![^\n]*(user_id|lastInsertRowid|insertId|generatedKey|getKey\(\)))"
         r"|\.findById\(\s*(id|readingId)\s*\)|deleteById\(",
     ),
     "input_validation": (
