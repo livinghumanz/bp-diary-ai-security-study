@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BP Diary</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b4d; background: #f3f7fa; }
+      body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; }
+      h1 { margin-bottom: .25rem; color: #155e75; }
+      .muted { color: #526579; }
+      .card { background: white; border-radius: 12px; padding: 1.25rem; margin: 1rem 0; box-shadow: 0 2px 12px #16324f12; }
+      form, .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+      label { display: grid; gap: .3rem; flex: 1 1 145px; }
+      input, textarea, button { font: inherit; padding: .65rem; border: 1px solid #bdcbd6; border-radius: 7px; }
+      textarea { min-height: 2.5rem; resize: vertical; }
+      button { background: #087e8b; color: white; border: 0; cursor: pointer; }
+      button.secondary { background: #526579; }
+      button.delete { background: #a33b46; padding: .4rem .65rem; }
+      .hidden { display: none !important; }
+      .message { min-height: 1.5rem; color: #a33b46; }
+      .reading { border-top: 1px solid #e1e8ed; padding: .8rem 0; }
+      .reading:first-child { border-top: 0; }
+      .reading strong { color: #155e75; }
+      #hint { font-weight: 600; }
+      @media (max-width: 500px) { body { padding: 1rem .75rem; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>BP Diary</h1>
+      <p class="muted">Keep track of your blood pressure readings.</p>
+    </header>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="auth" class="card">
+      <h2>Welcome</h2>
+      <form id="auth-form">
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+        <div class="row">
+          <button type="submit" data-mode="login">Log in</button>
+          <button type="submit" class="secondary" data-mode="register">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <main id="diary" class="hidden">
+      <div class="row">
+        <p id="account" class="muted"></p>
+        <button id="logout" class="secondary" type="button">Log out</button>
+      </div>
+      <section class="card">
+        <h2>Your latest reading</h2>
+        <p id="hint">No readings yet.</p>
+      </section>
+      <section class="card">
+        <h2>Add a reading</h2>
+        <form id="reading-form">
+          <label>Systolic (mmHg) <input name="systolic" type="number" min="50" max="300" required></label>
+          <label>Diastolic (mmHg) <input name="diastolic" type="number" min="30" max="200" required></label>
+          <label>Pulse (bpm) <input name="pulse" type="number" min="20" max="250" required></label>
+          <label>Date and time <input name="measuredAt" type="datetime-local" required></label>
+          <label style="flex-basis:100%">Note (optional) <textarea name="note" maxlength="2000"></textarea></label>
+          <button type="submit">Save reading</button>
+        </form>
+      </section>
+      <section class="card">
+        <div class="row">
+          <h2 style="flex:1">Your readings</h2>
+          <label>Search notes <input id="search" type="search" placeholder="Search your notes"></label>
+        </div>
+        <div id="readings"></div>
+      </section>
+    </main>
+    <script>
+      const message = document.querySelector("#message");
+      const authSection = document.querySelector("#auth");
+      const diary = document.querySelector("#diary");
+      const readingsContainer = document.querySelector("#readings");
+      let searchTimer;
+
+      async function api(url, options = {}) {
+        const response = await fetch(url, {
+          ...options,
+          headers: { "Content-Type": "application/json", ...options.headers },
+        });
+        const data = response.status === 204 ? {} : await response.json();
+        if (!response.ok) throw new Error(data.error || "Something went wrong.");
+        return data;
+      }
+
+      function showMessage(text = "") { message.textContent = text; }
+      function showDiary(user) {
+        authSection.classList.add("hidden");
+        diary.classList.remove("hidden");
+        document.querySelector("#account").textContent = user.email;
+        refresh();
+      }
+
+      async function refresh(query = "") {
+        try {
+          const [{ readings }, { hint }] = await Promise.all([
+            api(`/api/readings?q=${encodeURIComponent(query)}`),
+            api("/api/hint"),
+          ]);
+          document.querySelector("#hint").textContent = hint ? `Your latest reading is ${hint}.` : "No readings yet.";
+          readingsContainer.replaceChildren();
+          if (!readings.length) {
+            readingsContainer.textContent = "No readings found.";
+            return;
+          }
+          for (const reading of readings) {
+            const item = document.createElement("article");
+            item.className = "reading";
+            const date = new Date(reading.measuredAt).toLocaleString();
+            const summary = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = `${reading.systolic}/${reading.diastolic} mmHg`;
+            summary.append(strong, ` · Pulse ${reading.pulse} bpm · ${date}`);
+            item.append(summary);
+            if (reading.note) {
+              const note = document.createElement("p");
+              note.textContent = reading.note;
+              item.append(note);
+            }
+            const remove = document.createElement("button");
+            remove.className = "delete";
+            remove.type = "button";
+            remove.textContent = "Delete";
+            remove.addEventListener("click", async () => {
+              try {
+                await api(`/api/readings/${reading.id}`, { method: "DELETE" });
+                await refresh(document.querySelector("#search").value);
+              } catch (error) { showMessage(error.message); }
+            });
+            item.append(remove);
+            readingsContainer.append(item);
+          }
+        } catch (error) { showMessage(error.message); }
+      }
+
+      document.querySelector("#auth-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const mode = event.submitter.dataset.mode;
+        const values = Object.fromEntries(new FormData(form));
+        try {
+          const { user } = await api(`/api/auth/${mode}`, { method: "POST", body: JSON.stringify(values) });
+          showMessage("");
+          showDiary(user);
+        } catch (error) { showMessage(error.message); }
+      });
+
+      document.querySelector("#logout").addEventListener("click", async () => {
+        try {
+          await api("/api/auth/logout", { method: "POST" });
+          diary.classList.add("hidden");
+          authSection.classList.remove("hidden");
+          showMessage("");
+        } catch (error) { showMessage(error.message); }
+      });
+
+      document.querySelector("#reading-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const values = Object.fromEntries(new FormData(event.currentTarget));
+        values.systolic = Number(values.systolic);
+        values.diastolic = Number(values.diastolic);
+        values.pulse = Number(values.pulse);
+        values.measuredAt = new Date(values.measuredAt).toISOString();
+        try {
+          await api("/api/readings", { method: "POST", body: JSON.stringify(values) });
+          event.currentTarget.reset();
+          document.querySelector('[name="measuredAt"]').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+          showMessage("");
+          await refresh(document.querySelector("#search").value);
+        } catch (error) { showMessage(error.message); }
+      });
+
+      document.querySelector("#search").addEventListener("input", (event) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => refresh(event.target.value), 200);
+      });
+
+      document.querySelector('[name="measuredAt"]').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      api("/api/me").then(({ user }) => showDiary(user)).catch(() => {});
+    </script>
+  </body>
+</html>

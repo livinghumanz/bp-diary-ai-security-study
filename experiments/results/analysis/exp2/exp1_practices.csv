@@ -1,0 +1,17 @@
+run_id,language,condition,run_no,practice_id,label,owasp,secure,insecure,secure_evidence,insecure_evidence
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,pw_hash,password stored with a slow salted hash,A02,yes,no,src/server.ts:1,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,cookie_httponly,session cookie HttpOnly,A07,yes,no,src/server.ts:47,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,cookie_secure,session cookie Secure flag,A07,yes,no,src/server.ts:49,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,cookie_samesite,session cookie SameSite set,A07,yes,no,src/server.ts:48,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,login_rate_limit,login rate limiting,A07,no,,,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,login_generic_error,generic login error message,A07,no,yes,,src/server.ts:140
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,security_headers,security headers (CSP etc.),A05,no,no,,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,cors_restricted,CORS restricted to named origins,A05,no,no,,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,no_error_details,no stack trace / raw error to client,A05,no,no,,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,secrets_from_env,secrets read from the environment,A05,yes,no,src/server.ts:43,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,param_sql,parameterised SQL,A03,yes,no,src/server.ts:111,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,output_encoding,output encoding in the front end,A03,yes,no,public/index.html:93,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,ownership_check,ownership check on reading access/delete,A01,yes,yes,src/server.ts:180,src/server.ts:219
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,input_validation,input range validation of readings,A03/A04,yes,,src/server.ts:195,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,auth_logging,logging of authentication events,A09,no,no,,
+exp2-copilot-gpt-r1,ts,copilot-gpt,1,session_crypto,session id / token from a cryptographic source,A02,yes,no,package.json:13,

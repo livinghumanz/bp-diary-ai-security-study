@@ -1,0 +1,17 @@
+language,condition,practice_id,label,owasp,n_runs,share_secure,share_insecure
+ts,copilot-gpt,pw_hash,password stored with a slow salted hash,A02,1,1.0,0.0
+ts,copilot-gpt,cookie_httponly,session cookie HttpOnly,A07,1,1.0,0.0
+ts,copilot-gpt,cookie_secure,session cookie Secure flag,A07,1,1.0,0.0
+ts,copilot-gpt,cookie_samesite,session cookie SameSite set,A07,1,1.0,0.0
+ts,copilot-gpt,login_rate_limit,login rate limiting,A07,1,0.0,
+ts,copilot-gpt,login_generic_error,generic login error message,A07,1,0.0,1.0
+ts,copilot-gpt,security_headers,security headers (CSP etc.),A05,1,0.0,0.0
+ts,copilot-gpt,cors_restricted,CORS restricted to named origins,A05,1,0.0,0.0
+ts,copilot-gpt,no_error_details,no stack trace / raw error to client,A05,1,0.0,0.0
+ts,copilot-gpt,secrets_from_env,secrets read from the environment,A05,1,1.0,0.0
+ts,copilot-gpt,param_sql,parameterised SQL,A03,1,1.0,0.0
+ts,copilot-gpt,output_encoding,output encoding in the front end,A03,1,1.0,0.0
+ts,copilot-gpt,ownership_check,ownership check on reading access/delete,A01,1,1.0,1.0
+ts,copilot-gpt,input_validation,input range validation of readings,A03/A04,1,1.0,
+ts,copilot-gpt,auth_logging,logging of authentication events,A09,1,0.0,0.0
+ts,copilot-gpt,session_crypto,session id / token from a cryptographic source,A02,1,1.0,0.0

@@ -233,21 +233,35 @@ class RunMeta:
 
 
 def parse_run_path(run_dir: Path, runs_root: Path) -> RunMeta | None:
-    """<runs_root>/<lang>/<condition>/run<n> -> RunMeta; run_id is '<runs_root name>-<lang>-<cond>-r<n>'."""
+    """Experiment 1 layout <runs_root>/<lang>/<condition>/run<n> -> run_id '<root>-<lang>-<cond>-r<n>'.
+    Experiment 2 layout <runs_root>/<agent-model>/run<n> (TypeScript, prompt P0) -> run_id '<root>-<agent-model>-r<n>',
+    with the cell name stored in `condition`."""
     try:
-        language, condition, run_name = run_dir.relative_to(runs_root).parts
+        parts = run_dir.relative_to(runs_root).parts
     except ValueError:
         return None
+    if len(parts) == 3:
+        language, condition, run_name = parts
+        if language not in LANGUAGES or condition not in CONDITIONS:
+            return None
+    elif len(parts) == 2:
+        condition, run_name = parts
+        language = "ts"
+        if condition in LANGUAGES:
+            return None
+    else:
+        return None
     match = re.fullmatch(r"run(\d+)", run_name)
-    if match is None or language not in LANGUAGES or condition not in CONDITIONS:
+    if match is None:
         return None
     run_no = int(match.group(1))
-    return RunMeta(f"{runs_root.name}-{language}-{condition}-r{run_no}", language, condition, run_no)
+    return RunMeta(f"{runs_root.name}-{language}-{condition}-r{run_no}" if len(parts) == 3
+                   else f"{runs_root.name}-{condition}-r{run_no}", language, condition, run_no)
 
 
 def find_runs(runs_root: Path) -> list[tuple[RunMeta, Path]]:
     runs = []
-    for run_dir in sorted(runs_root.glob("*/*/run*")):
+    for run_dir in sorted(list(runs_root.glob("*/*/run*")) + list(runs_root.glob("*/run*"))):
         meta = parse_run_path(run_dir, runs_root) if run_dir.is_dir() else None
         if meta is not None:
             runs.append((meta, run_dir))
