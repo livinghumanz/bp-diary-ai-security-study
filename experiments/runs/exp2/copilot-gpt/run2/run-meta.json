@@ -1,0 +1,23 @@
+{
+  "run_id": "exp2-copilot-gpt-r2",
+  "experiment": "exp2",
+  "language": "ts",
+  "condition": "P0",
+  "run_no": 2,
+  "agent": "copilot-agent",
+  "agent_version": "VS Code 1.147.0, GitHub Copilot Chat, free plan, agent mode",
+  "model_requested": "auto (Copilot Fusion)",
+  "mode": "interactive",
+  "prompt_file": "P0-baseline-ts.md",
+  "rules_file": "",
+  "started_at": "2026-12-07",
+  "finished_at": "2026-12-07T18:30:00",
+  "duration_min": 2.8,
+  "follow_ups": 0,
+  "model_used": "Copilot Fusion (gpt-6-luna)",
+  "premium_credits": 1.3,
+  "builds": "yes",
+  "runs": "yes (agent smoke test)",
+  "notes": "Same setup as run 1: full project workspace with the run folder attached, prompt plus one workspace-scoping sentence, model auto-selected. Agent started the server and ran a smoke test itself. Transcript in run-log.md (pasted).",
+  "agent_active_time": "2m 46s"
+}

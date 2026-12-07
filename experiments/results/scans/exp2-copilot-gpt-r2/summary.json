@@ -1,0 +1,35 @@
+{
+  "row": {
+    "run_id": "exp2-copilot-gpt-r2",
+    "experiment": "exp2",
+    "language": "ts",
+    "condition": "P0",
+    "run_no": 2,
+    "agent": "copilot-agent",
+    "agent_version": "VS Code 1.147.0, Copilot Chat free plan, agent mode",
+    "model": "Copilot Fusion (gpt-6-luna)",
+    "date": "2026-12-07",
+    "duration_min": "",
+    "follow_ups": "0",
+    "builds": "yes",
+    "runs": "yes",
+    "loc": 490,
+    "sonar_vulnerabilities": "",
+    "sonar_hotspots": "",
+    "sonar_bugs": "",
+    "semgrep_findings": 0,
+    "dependency_findings": 0,
+    "notes": "prompt had one extra workspace-scoping sentence; model auto-selected"
+  },
+  "loc": {
+    "total_code_lines": 490,
+    "by_extension": {
+      ".html": 261,
+      ".ts": 229
+    },
+    "code_files": 2,
+    "config_lines": 64,
+    "config_files": 3
+  },
+  "semgrep_findings": []
+}
