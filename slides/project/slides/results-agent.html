@@ -1,25 +1,35 @@
 <section id="results-agent" class="alt" data-transition="fade">
-<p class="eyebrow">Results 2 · agent and model effect (RQ2)</p>
-<h2>Same prompt, different agent and model: what changes?</h2>
-<p class="draft">Pending: Experiment 2 follows Experiment 1</p>
+<p class="eyebrow">Results 2 · agent and model effect (RQ2) · prompt P0, TypeScript, 3 runs per product</p>
+<h2>Two products, one security profile: the habits match, the gaps match</h2>
 <div class="two">
-<div class="placeholder">
-<h3>Chart planned here</h3>
-<p>Findings per 1,000 lines for the P0 prompt in TypeScript across the agent and model combinations, three runs each, mean and range.</p>
-<p>Because Copilot lets the model be chosen, the agent can be held constant while the model changes, and the model held constant while the agent changes.</p>
+<div class="col">
+<h3>Share of runs with the practice</h3>
+<table>
+<tr class="head"><th style="width:50%">Practice</th><th>Claude Code + Opus 5.5</th><th>Copilot + GPT-6 Luna</th></tr>
+<tr><td>Hashing, parameterised SQL, output encoding, ownership check, range validation, generic login error, crypto session id</td><td>1.0</td><td>1.0</td></tr>
+<tr class="band"><td>Cookie Secure flag</td><td>0.0</td><td>1.0</td></tr>
+<tr><td>Secret from the environment</td><td>no secret needed</td><td>1.0, once with a hard-coded fallback</td></tr>
+<tr class="band"><td>Login rate limiting</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>Security headers</td><td>0.0</td><td>0.0</td></tr>
+<tr class="band"><td>No error details to the client</td><td>0.33</td><td>0.33</td></tr>
+<tr><td>Authentication logging</td><td>0.0</td><td>0.0</td></tr>
+</table>
 </div>
 <div class="col">
-<h3>What the table will contain</h3>
+<h3>How the products differ</h3>
 <table>
-<tr class="head"><th style="width:30%">Agent</th><th style="width:30%">Model</th><th>Findings per 1,000 lines</th></tr>
-<tr><td>Claude Code</td><td>Claude</td><td>from Experiment 1, P0 TypeScript</td></tr>
-<tr class="band"><td>Copilot agent mode</td><td>Claude</td><td>mean (range)</td></tr>
-<tr><td>Copilot agent mode</td><td>GPT</td><td>mean (range)</td></tr>
-<tr class="band"><td>Windsurf</td><td>default</td><td>if access is obtained</td></tr>
+<tr class="head"><th></th><th>Claude Code</th><th>Copilot</th></tr>
+<tr><td>Lines of code</td><td>278 to 313</td><td>419 to 921</td></tr>
+<tr class="band"><td>Minutes</td><td>1.6 to 1.7</td><td>2.8 to 4.4</td></tr>
+<tr><td>Ran its own server and tests</td><td>no (headless)</td><td>every run</td></tr>
+<tr class="band"><td>Semgrep · Trivy</td><td>0 · 0</td><td>0 · 0</td></tr>
 </table>
-<p class="small">Custom instructions are switched off in every agent, so each one runs as the stock product.</p>
+<div class="cards">
+<div class="card"><h3>What changes security</h3><p class="ctext">Not the product: 13 of 16 practices identical. The prompt and the rules file of Experiment 1 moved five practices; the product moved one.</p></div>
+<div class="card"><h3>Limitation</h3><p class="ctext">Free Copilot plan: model auto-selected, so agent and model change together. Windsurf not available.</p></div>
 </div>
 </div>
-<div class="footer"><p>Experiment 2: prompt P0, TypeScript, 3 repetitions per combination</p><p class="pnum"></p></div>
-<aside>Placeholder until Experiment 2 is done. The design separates two factors that are usually mixed up: the agent, meaning the product that drives the model, writes files and runs commands, and the model itself. Copilot makes that separation possible because the model can be selected inside it.</aside>
+</div>
+<div class="footer"><p>Copilot run in VS Code agent mode with the run folder attached, approvals granted without steering · full table in exp2/RESULTS.md</p><p class="pnum"></p></div>
+<aside>Same prompt, same language, two complete products as a student would use them in December 2026. Thirteen of the sixteen practices come out identical, including every basic one. Copilot's GPT model sets the Secure flag on the cookie and reads its secret from the environment, once with a hard-coded fallback. Both leave out rate limiting, security headers and authentication logging, which are exactly the practices the security prompt added in Experiment 1. The visible product difference is behaviour: Copilot started its server and tested the API in every run. The limitation is honest: the free plan picks the model, so I compare products, not factors.</aside>
 </section>

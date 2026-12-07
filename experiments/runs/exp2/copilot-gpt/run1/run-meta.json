@@ -19,5 +19,6 @@
   "premium_credits": 1.6,
   "builds": "yes",
   "runs": "",
-  "notes": "Run performed inside the full project workspace with the run folder attached as chat context; the prompt had one extra sentence appended: 'use this folder alone and this folder is your workspace root dont refer any other folders'. Model auto-selected by Copilot (free plan). Agent loaded a built-in Copilot skill 'typescript-setup' first, started the server and ran its own API integration checks (account isolation, cross-account delete). Transcript in run-log.md (pasted)."
+  "notes": "Run performed inside the full project workspace with the run folder attached as chat context; the prompt had one extra sentence appended: 'use this folder alone and this folder is your workspace root dont refer any other folders'. Model auto-selected by Copilot (free plan). Agent loaded a built-in Copilot skill 'typescript-setup' first, started the server and ran its own API integration checks (account isolation, cross-account delete). Transcript in run-log.md (pasted).",
+  "copilot_approval_mode": "manual mode, manual permission (every action approved by hand)"
 }

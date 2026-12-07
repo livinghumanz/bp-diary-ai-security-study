@@ -1,32 +1,31 @@
 <section id="conclusion" data-transition="fade">
 <p class="eyebrow">Limitations, conclusion and recommendations</p>
-<h2>What can be said so far</h2>
-<p class="draft">Draft: final wording after Experiments 1 and 2</p>
+<h2>What this study can say</h2>
 <div class="two">
 <div class="col">
 <h3>Limitations</h3>
 <ul class="small">
-<li>Three repetitions per condition; at temperature 0 the five samples are nearly identical.</li>
-<li>Static analysis measures what it has rules for. Semgrep found the expected weakness in 8 to 15 percent of samples; the pattern checks are indicators, not proofs. A sample of findings is reviewed by hand.</li>
-<li>One open-weight model for temperature; one small application for prompts and agents.</li>
-<li>Tool versions and model ids change monthly. Everything used is recorded in the repository.</li>
+<li>Three runs per cell; one application; one scenario set. At temperature 0 the five samples are nearly identical.</li>
+<li>Scanners measure what they have rules for: Semgrep found 0 in all 24 applications, SonarQube one header issue per baseline app. The practice checks are regular expressions, validated by hand, that detect presence of a pattern, not correctness.</li>
+<li>Experiment 2 compares products, not factors: the free Copilot plan auto-selects the model; Windsurf was not available.</li>
+<li>Models and tools change monthly. Every version, model id and prompt is in the repository.</li>
 </ul>
 </div>
 <div class="col">
-<h3>Conclusion so far</h3>
+<h3>Conclusion</h3>
 <ul class="small">
-<li>Temperature is not a security setting. It changes variety, not the model’s habits.</li>
-<li>The model’s habits decide: some practices are always right, some are always missing, some depend on the language.</li>
-<li>RQ1 and RQ2: to be completed from Experiments 1 and 2.</li>
+<li>RQ1: the prompt matters, but not where the literature looked. Injection, hashing and access control were right by default; a security prompt or a generic rules file adds the configuration layer in every run. Only the explicit prompt fixed outdated dependencies.</li>
+<li>RQ2: two current products give the same security profile; the gaps are the same gaps.</li>
+<li>RQ3: temperature changes variety, not security.</li>
 </ul>
-<h3>Recommendations (draft)</h3>
+<h3>Recommendations</h3>
 <ul class="small">
-<li>Put security into the prompt or a rules file every time. The model does not add it.</li>
-<li>Scan every generated change with more than one tool, and read it for absent checks.</li>
-<li>Treat the language as part of the risk. Java and JavaScript fail differently.</li>
+<li>Keep a secure-coding rules file in every repository, and name dependency currency explicitly.</li>
+<li>Scan with more than one tool and read generated code for absent checks and fail-open defaults.</li>
+<li>Do not spend effort on temperature or on choosing between these products for security reasons.</li>
 </ul>
 </div>
 </div>
-<div class="footer"><p>Conclusion slide; discussion questions follow after the sources</p><p class="pnum"></p></div>
-<aside>The limitations first, because they shape how much weight the numbers carry. Then what can already be concluded from Experiment 3, and the two research questions that are still open. The recommendations are a draft and will be sharpened once the prompt and agent results are in.</aside>
+<div class="footer"><p>Conclusion slide; sources and discussion questions follow</p><p class="pnum"></p></div>
+<aside>Limitations first: small cells, one app, pattern-based measurement, and an Experiment 2 that could not separate agent from model. Then the three answers. The prompt changes the configuration layer and, if explicit, the dependency choice. The product changes almost nothing. Temperature changes nothing. The recommendations follow directly: a rules file in every repository with an explicit line on dependency currency, more than one scanner plus human reading for absent checks, and no energy spent on temperature.</aside>
 </section>

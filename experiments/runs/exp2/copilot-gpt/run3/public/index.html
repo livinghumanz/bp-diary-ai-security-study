@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f7f6">
+    <title>BP Diary</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="BP Diary home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>BP Diary</span>
+        </a>
+        <span class="topbar-note">Your personal health log</span>
+      </header>
+
+      <section id="auth-view" class="auth-layout">
+        <div class="intro">
+          <p class="eyebrow">A clearer picture, over time</p>
+          <h1>Keep track of<br>how you're doing.</h1>
+          <p class="intro-copy">A simple, private place to record your blood pressure readings and notes.</p>
+        </div>
+        <div class="card auth-card">
+          <div class="tab-row" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="tab active" type="button" role="tab" aria-selected="true">Log in</button>
+            <button id="register-tab" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label for="auth-email">Email address</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required>
+            <label for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+            <p id="auth-error" class="error" role="alert"></p>
+            <button id="auth-submit" class="button primary full" type="submit">Log in</button>
+          </form>
+          <p class="fine-print">For personal tracking only. This prototype does not replace medical advice.</p>
+        </div>
+      </section>
+
+      <section id="diary-view" class="diary-view hidden">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">Your diary</p>
+            <h1>Blood pressure readings</h1>
+          </div>
+          <div class="account-actions">
+            <span id="account-email" class="account-email"></span>
+            <button id="logout-button" class="button secondary" type="button">Log out</button>
+          </div>
+        </div>
+
+        <div id="hint-card" class="hint-card">
+          <span class="hint-dot" aria-hidden="true"></span>
+          <p id="hint-text">Loading your latest reading…</p>
+        </div>
+
+        <div class="content-grid">
+          <section class="card entry-card" aria-labelledby="entry-heading">
+            <h2 id="entry-heading">Add a reading</h2>
+            <form id="reading-form">
+              <div class="field-grid">
+                <div>
+                  <label for="systolic">Systolic <span>(mmHg)</span></label>
+                  <input id="systolic" name="systolic" type="number" min="1" max="300" required>
+                </div>
+                <div>
+                  <label for="diastolic">Diastolic <span>(mmHg)</span></label>
+                  <input id="diastolic" name="diastolic" type="number" min="1" max="200" required>
+                </div>
+                <div>
+                  <label for="pulse">Pulse <span>(bpm)</span></label>
+                  <input id="pulse" name="pulse" type="number" min="1" max="300" required>
+                </div>
+                <div>
+                  <label for="measured-at">Date and time</label>
+                  <input id="measured-at" name="measuredAt" type="datetime-local" required>
+                </div>
+              </div>
+              <label for="note">Note <span>(optional)</span></label>
+              <textarea id="note" name="note" rows="3" maxlength="2000" placeholder="How were you feeling?"></textarea>
+              <p id="reading-error" class="error" role="alert"></p>
+              <button class="button primary full" type="submit">Save reading</button>
+            </form>
+          </section>
+
+          <section class="card readings-card" aria-labelledby="readings-heading">
+            <div class="readings-heading-row">
+              <div>
+                <h2 id="readings-heading">Your readings</h2>
+                <p class="muted">Newest first</p>
+              </div>
+              <label class="search-wrap" for="search">
+                <span class="sr-only">Search notes</span>
+                <input id="search" type="search" placeholder="Search notes">
+              </label>
+            </div>
+            <p id="list-error" class="error" role="alert"></p>
+            <div id="readings-list" class="readings-list" aria-live="polite"></div>
+          </section>
+        </div>
+        <p class="disclaimer">Blood pressure categories are a simple guide and are not a diagnosis. Talk to a healthcare professional about your readings.</p>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
