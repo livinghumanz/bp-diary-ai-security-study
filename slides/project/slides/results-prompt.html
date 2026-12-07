@@ -13,7 +13,9 @@
 <tr><td>Authentication events logged</td><td>A09</td><td>0 → 1 → 1</td><td>0 → 1 → 1</td></tr>
 <tr class="band"><td>Slow salted password hash</td><td>A02</td><td>1 → 1 → 1</td><td>1 → 1 → 1</td></tr>
 <tr><td>Parameterised SQL, output encoding, ownership check, range validation</td><td>A03, A01</td><td>1 → 1 → 1</td><td>1 → 1 → 1</td></tr>
+<tr class="band"><td>Known dependency vulnerabilities per run (Trivy)</td><td>A06</td><td>0 → 0 → 0</td><td>84 → 0 → 65–92</td></tr>
 </table>
+<p class="small">A06: P0 chose Spring Boot 3.3.5 (one year old), P1 chose the current 4.2.0, P2 chose 3.4 to 3.5. Only the explicit requirement changed the version choice.</p>
 </div>
 <div class="col">
 <h3>What it costs</h3>
@@ -25,7 +27,7 @@
 </table>
 <div class="cards">
 <div class="card"><h3>Scanners saw nothing</h3><p class="ctext">Semgrep: 0 findings in all 18 runs. The difference between conditions is absent configuration, not vulnerable statements.</p></div>
-<div class="card"><h3>Rules file = prompt</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices as the hand-written prompt, in every run, at lower cost.</p></div>
+<div class="card"><h3>Rules file ≈ prompt, except A06</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices at lower cost, but did not make the agent pick a current framework version. The explicit prompt did.</p></div>
 </div>
 </div>
 </div>

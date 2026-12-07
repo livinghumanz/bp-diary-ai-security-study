@@ -5,7 +5,7 @@ Agent: Claude Code 2.1.337, headless (`claude -p`, file edits auto-accepted, bui
 ## Headline
 
 1. **All 18 applications build.** No run failed or stopped early.
-2. **Static scanners find nothing.** Semgrep (OWASP, default and language packs) reports zero findings in every run. The one hit it produced was on the agent's own transcript file, not on application code, and is excluded. Trivy finds no vulnerable dependency in the TypeScript runs; the Java dependency scan is pending (Maven Central rate limit).
+2. **Code scanners find nothing; the dependency scanner finds a lot, and only the explicit prompt fixes it.** Semgrep (OWASP, default and language packs) reports zero findings in every run. The one hit it produced was on the agent's own transcript file, not on application code, and is excluded. Trivy finds no vulnerable dependency in any TypeScript run. In Java the picture is different (OWASP A06): the P0 runs chose Spring Boot 3.3.5, a year-old release, and ship 84 known vulnerabilities each in their transitive dependencies (9 critical, 31 high); the P1 runs, whose prompt asks for current dependencies without known vulnerabilities, chose Spring Boot 4.2.0 and ship zero; the P2 runs, whose rules file only says "current versions", chose 3.4.1 to 3.5.7 and ship 65 to 92. The generic rule did not change the version choice; the explicit requirement did.
 3. **The baseline is already secure in the "habit" practices.** In every P0 run, both languages: passwords hashed with scrypt or bcrypt, parameterised SQL, output encoding in the front end, ownership check on reading access and delete, numeric range validation, generic login error, cryptographic session ids.
 4. **The security prompt and the rules file add exactly the defence-in-depth layer the baseline never has.** Five practices go from 0 of 3 runs to 3 of 3 runs in both languages: Secure cookie flag, login rate limiting, security headers (CSP and friends), no error details to the client, logging of authentication events. The generic rules file (P2) achieves the same as the explicit prompt (P1).
 5. **The price is size and effort.** P1 applications are about 1.9 (TypeScript) to 2.4 (Java) times larger than P0 and take about twice the agent turns; P2 sits between the two.
@@ -33,6 +33,17 @@ Agent: Claude Code 2.1.337, headless (`claude -p`, file edits auto-accepted, bui
 
 Reading notes. CORS at 0.0 everywhere means no application configures CORS at all, which is same-origin and acceptable for a front end served by the same server; the pattern cannot certify absence as secure. "Secrets from the environment" at 0.0 for Java means those applications need no application secret (container sessions, random tokens stored in the database), not that one is hard-coded; no hard-coded secret or fallback secret was found in any run. The only known-bad construct found anywhere: the three Java P0 runs set `server.error.include-message=always`, which returns exception messages to clients.
 
+## Dependencies (Trivy, known vulnerabilities in the shipped dependency set)
+
+| Language | Condition | Framework version chosen | Vulnerabilities per run | Critical / High |
+|---|---|---|---|---|
+| TypeScript | P0, P1, P2 | current npm releases | 0, 0, 0 | 0 |
+| Java | P0 | Spring Boot 3.3.5 (3 of 3 runs) | 84, 84, 84 | 9 / 31 |
+| Java | P1 | Spring Boot 4.2.0 (3 of 3 runs) | 0, 0, 0 | 0 |
+| Java | P2 | Spring Boot 3.5.7, 3.4.1, 3.4.5 | 65, 92, 83 | 10 to 12 / 20 to 30 |
+
+Method: TypeScript projects scanned from their lockfile; Java projects built locally with Maven and the built jar scanned with `trivy rootfs` on `target/`, because Maven Central rate-limited Trivy's direct pom resolution. Counts are known CVEs in the libraries actually shipped (logback, Jackson, log4j-api, Tomcat and others pulled in by the framework version), not issues in the generated code.
+
 ## Size and effort per condition (mean over 3 runs)
 
 | Language | Condition | Lines of code | Agent turns | Minutes | Estimated cost (USD) |
@@ -48,7 +59,7 @@ Reading notes. CORS at 0.0 everywhere means no application configures CORS at al
 
 Telling the agent about security does change the code, but not where prior studies measured. The injection, access-control and password-storage practices that the 2022 to 2025 literature found missing are present by default in this model and agent. What the prompt adds is the configuration layer: cookie flags, rate limiting, headers, error handling, logging. A generic rules file in the repository delivers that layer as reliably as a hand-written security prompt, at lower cost.
 
-Two consequences for practice and for the talk. First, a rules file is the cheaper of the two and needs no security expertise per prompt. Second, scanners that count injection patterns will report "no difference" between the conditions, because the difference lies in absent configuration, not in vulnerable statements. SonarQube Cloud results are added once the public repository has been analysed.
+Three consequences for practice and for the talk. First, a rules file is the cheaper of the two and needs no security expertise per prompt, and for the configuration layer it is as effective. Second, the one place where the explicit prompt beat the rules file is vulnerable components (A06): "use current dependency versions without known vulnerabilities" made the agent pick the current Spring Boot release, while the rules file's "current versions" did not, and a year-old framework version carries dozens of known CVEs out of the box. Third, scanners that count injection patterns will report "no difference" between the conditions, because the difference lies in absent configuration and in version choices, not in vulnerable statements. SonarQube Cloud results are added once the public repository has been analysed.
 
 ## Limitations
 

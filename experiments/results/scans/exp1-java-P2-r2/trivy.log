@@ -1,0 +1,9 @@
+2026-12-07T17:45:29+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-07T17:45:30+01:00	INFO	Number of language-specific files	num=1
+2026-12-07T17:45:30+01:00	INFO	[jar] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
