@@ -1,6 +1,6 @@
 <section id="results-agent" class="alt" data-transition="fade">
 <p class="eyebrow">Results 2 · agent and model effect (RQ2) · prompt P0, TypeScript, 3 runs per product</p>
-<h2>Two products, one security profile: the habits match, the gaps match</h2>
+<h2>Two products, almost the same security profile</h2>
 <div class="two">
 <div class="col">
 <h3>Share of runs with the practice</h3>
@@ -25,11 +25,11 @@
 <tr class="band"><td>Semgrep · Trivy · SonarQube</td><td>0 · 0 · 1 per app</td><td>0 · 0 · 1 to 2 per app</td></tr>
 </table>
 <div class="cards">
-<div class="card"><h3>What changes security</h3><p class="ctext">Not the product: 13 of 16 practices identical. The prompt and the rules file of Experiment 1 moved five practices; the product moved one.</p></div>
-<div class="card"><h3>Limitation</h3><p class="ctext">Free Copilot plan: model auto-selected, so agent and model change together. Windsurf not available.</p></div>
+<div class="card"><h3>What actually changed security</h3><p class="ctext">Not the product: 13 of 16 practices came out identical. The prompt and the rules file in Experiment 1 moved five practices; switching product moved one.</p></div>
+<div class="card"><h3>Honest limitation</h3><p class="ctext">On the free Copilot plan the model is picked automatically, so I could not separate the agent from the model. Windsurf was not available to me.</p></div>
 </div>
 </div>
 </div>
 <div class="footer"><p>Copilot run in VS Code agent mode with the run folder attached, approvals granted without steering · full table in exp2/RESULTS.md</p><p class="pnum"></p></div>
-<aside>Same prompt, same language, two complete products as a student would use them in December 2026. Thirteen of the sixteen practices come out identical, including every basic one. Copilot's GPT model sets the Secure flag on the cookie and reads its secret from the environment, once with a hard-coded fallback. Both leave out rate limiting, security headers and authentication logging, which are exactly the practices the security prompt added in Experiment 1. The visible product difference is behaviour: Copilot started its server and tested the API in every run. The limitation is honest: the free plan picks the model, so I compare products, not factors.</aside>
+<aside>Same prompt, same language, two products the way a student would actually use them: Claude Code with Opus, and Copilot on the free plan, which picked a GPT model by itself. Thirteen of sixteen practices came out identical, including all the basic ones. Copilot's model did set the Secure flag on the cookie and read its secret from the environment, once with a hard-coded fallback, which is not great. Both left out rate limiting, security headers and logging, which are exactly the things the security prompt added in Experiment 1. The difference I could actually see was behaviour: Copilot started its server and tested the API every single time; Claude Code in my headless setup could not. And the limitation is simple: the free plan picks the model, so I'm comparing products, not the agent and the model separately.</aside>
 </section>

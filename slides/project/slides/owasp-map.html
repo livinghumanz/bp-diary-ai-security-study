@@ -1,6 +1,6 @@
 <section id="owasp-map" class="alt" data-transition="fade">
 <p class="eyebrow">Results mapped to the OWASP Top 10 · Experiments 1, 2 and 3</p>
-<h2>Which categories the model gets right, which it never gets right, and which depend on the language</h2>
+<h2>What the model gets right every time, what it never gets right, and what depends on the language</h2>
 <div class="three">
 <div class="card">
 <h3><span class="good">Secure in every sample</span></h3>
@@ -34,5 +34,5 @@
 </div>
 <p class="note">Temperature did not move any item between the groups (Exp. 3). In the whole applications of Exp. 1, Claude Code with Opus 5.5 got the first group right by default; a security prompt or rules file added A05 (headers, error output), A07 (Secure flag, rate limiting) and A09 (logging) in every run.</p>
 <div class="footer"><p>From 600 samples of qwen2.5-coder:14b; per-scenario table in the backup slides</p><p class="pnum"></p></div>
-<aside>The grouping is the most useful result so far. Left: patterns that are secure by habit, because they dominate training data and framework documentation. Middle: patterns that were wrong in every single sample at every temperature, mostly checks that need to be added, such as validating a redirect target, a path, a URL or a number range, and choices that need knowledge, such as a slow salted hash or a constant-time comparison. Right: habits that differ between the two language ecosystems. A security policy for AI-assisted development has to be language-specific.</aside>
+<aside>For me this grouping is the most useful thing in the whole study. Left: things the model gets right by habit, because they are everywhere in tutorials and framework docs. Middle: things that were wrong in every single sample at every temperature. Notice what they have in common: they are checks you have to add, like validating a redirect target, a file path, a URL or a number range, or choices you have to know about, like a slow salted hash or a constant-time comparison. Nobody asked, so the model did not add them. Right: habits that differ between the two language worlds, so any rules you write for AI-assisted development have to be specific to the language you actually use.</aside>
 </section>

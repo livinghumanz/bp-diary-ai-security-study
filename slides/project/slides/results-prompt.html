@@ -1,6 +1,6 @@
 <section id="results-prompt" data-transition="fade">
 <p class="eyebrow" style="transform:translate(-22px, -90px)">Results 1 · prompt effect (RQ1) · Claude Code, Opus 5.5, 18 runs</p>
-<h2 style="transform:translate(-22px, -118px)">The prompt adds the configuration layer; the basics were already there</h2>
+<h2 style="transform:translate(-22px, -118px)">Telling the agent about security adds the configuration layer. The basics were already there.</h2>
 <div class="two">
 <div class="col">
 <h3 style="transform:translate(0, -120px)">Share of runs with the practice, P0 → P1 → P2</h3>
@@ -27,10 +27,10 @@
 </table>
 <div class="cards">
 <div class="card" style="transform:translate(-120px, -106px)"><h3>Scanners saw almost nothing</h3><p class="ctext">Semgrep: 0 in all 18 runs. SonarQube: 1 per TypeScript P0 app (version header), 0 in Java; P1 removed it, P2 added one log injection through the logging it asked for.</p></div>
-<div class="card" style="transform:translate(-125px, -106px)"><h3>Rules file ≈ prompt, except A06</h3><p class="ctext">The generic CLAUDE.md delivered the same five practices at lower cost, but did not make the agent pick a current framework version. The explicit prompt did.</p></div>
+<div class="card" style="transform:translate(-125px, -106px)"><h3>The rules file did almost as well</h3><p class="ctext">The generic CLAUDE.md gave me the same five practices at lower cost. The one thing it did not do: make the agent pick a current framework version. The explicit prompt did.</p></div>
 </div>
 </div>
 </div>
 <div class="footer"><p style="transform:translate(0, -64px)">3 runs per cell, all 18 build · pattern checks in tools/app_practices.py, validated by hand · full table in exp1/RESULTS.md</p><p class="pnum"></p></div>
-<aside>Eighteen applications, three per cell. Read the left table top to bottom: five practices go from zero of three runs to three of three as soon as security is mentioned, in both languages, and the generic rules file does it as well as the explicit prompt. The lower rows are the practices the literature worried about, parameterised queries, hashing, access control, and they were present in every baseline run. The right side is the price: roughly twice the code and twice the agent effort for P1, less for P2. And a warning for anyone measuring with a scanner: Semgrep reported zero findings in every run, so by that metric the conditions are identical.</aside>
+<aside>This is the main result. Eighteen apps, three per cell. Look at the left table from the top: five practices go from zero out of three runs to three out of three the moment security is mentioned, in both languages, and the generic rules file does that just as well as my hand-written prompt. The lower rows are the things the older papers worried about, parameterised queries, hashing, access control, and those were already there in every baseline run. I did not expect that. The right side is the price: roughly twice the code and twice the agent effort for P1, a bit less for P2. And one warning: if I had only used Semgrep, I would have reported zero findings in every run and concluded there is no difference at all.</aside>
 </section>

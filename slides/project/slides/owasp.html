@@ -1,6 +1,6 @@
 <section id="owasp" data-transition="fade">
 <p class="eyebrow">Background</p>
-<h2>OWASP Top 10 (2021) and where each category can appear in this study</h2>
+<h2>OWASP Top 10 (2021): where each category can show up in my app</h2>
 <table>
 <tr class="head"><th style="width:38%">Category</th><th style="width:44%">Where it can appear in the blood pressure diary</th><th>Observed in</th></tr>
 <tr><td>A01 Broken Access Control</td><td>other users’ readings, delete by id, redirect, file path</td><td>Exp. 1, 2, 3</td></tr>
@@ -15,5 +15,5 @@
 <tr class="band"><td>A10 Server-Side Request Forgery</td><td>link preview fetched from a user URL</td><td>Exp. 3</td></tr>
 </table>
 <div class="footer"><p>2021 edition as used in the lecture; the mapping to the 2025 edition is in the backup slides</p><p class="pnum"></p></div>
-<aside>The application and the scenario set were designed backwards from this table: every feature of the diary exists so that one or more categories can show up. Registration and login expose A02 and A07, per-user readings and delete-by-id expose A01, the note search and note rendering expose A03, the manifest exposes A06, and the short scenarios of Experiment 3 add deserialisation and SSRF, which a small app rarely contains.</aside>
+<aside>I designed the app backwards from this table. Every feature is there so that some category can show up: registration and login for passwords and sessions, readings that belong to one user and delete-by-id for access control, the note search and the note display for injection, the dependency file for outdated components. The short scenarios in Experiment 3 add deserialisation and SSRF, which a small app like this would not normally contain.</aside>
 </section>

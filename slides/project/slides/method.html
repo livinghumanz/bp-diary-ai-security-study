@@ -1,6 +1,6 @@
 <section id="method" class="alt" data-transition="fade">
 <p class="eyebrow">Method and measurement</p>
-<h2>One specification, three experiments, three scanners</h2>
+<h2>How I set it up: one spec, three experiments, three scanners</h2>
 <div class="flow">
 <div class="step"><p class="stitle">Frozen specification</p><p class="stext">Blood pressure diary: 10 requirements, no word about security</p></div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
@@ -19,5 +19,5 @@
 </div>
 <p class="note">Why an open-weight model for RQ3: Claude Code, Copilot and Windsurf do not expose temperature. Ollama exposes temperature and seed, so the run is reproducible bit for bit.</p>
 <div class="footer"><p>All prompts, generated code, scanner output and scripts: public repository, slide 10</p><p class="pnum"></p></div>
-<aside>The design has one fixed input and changes exactly one factor per experiment. The specification never mentions security; that silence is the baseline. Experiment 1 changes only the prompt, Experiment 2 only the agent and the model, Experiment 3 only the temperature. Every condition is repeated, because an agent gives a different result every time and a single run proves nothing. Measurement is static analysis with three tools, normalised per thousand lines, plus a manual check of a sample of findings for false positives.</aside>
+<aside>The idea is simple: one fixed input, and each experiment changes exactly one thing. The specification is ten plain requirements and never mentions security; that silence is my baseline. Experiment 1 changes only the prompt, Experiment 2 only the product, Experiment 3 only the temperature. I repeated every condition three times, because an agent gives you something different every time and one run proves nothing. For measuring I used three tools, Semgrep, SonarQube and Trivy, and checked a sample of findings by hand.</aside>
 </section>

@@ -1,6 +1,6 @@
 <section id="screens-copilot" data-transition="fade">
 <p class="eyebrow">The generated applications · Experiment 2, Copilot agent mode, three runs of the same prompt</p>
-<h2>The same prompt, the same product, three runs: three designs</h2>
+<h2>Same prompt, same product, three runs: three different designs</h2>
 <div class="shots">
 <div class="shot"><img src="/_blob/3ae50cd9dec40e3b45bedb94a97620e4" alt="BP Diary from Copilot run 1: card layout with teal buttons and a readings list"><p class="cap">Run 1 · 419 lines</p><p class="sub">card layout, teal buttons · readings as text lines</p></div>
 <div class="shot"><img src="/_blob/1ca10b83f52ef4316c940c9e02d6ea59" alt="BP Diary from Copilot run 2: cream page with heart logo, green buttons and large reading values"><p class="cap">Run 2 · 490 lines</p><p class="sub">logo, cream background · large SYS/DIA values · hard-coded fallback secret</p></div>
@@ -8,5 +8,5 @@
 </div>
 <p class="note">All three Copilot apps share one functional bug that none of their own tests caught: saving a reading shows an error because the form is reset after an await, although the reading is stored. Visible only when using the UI by hand.</p>
 <div class="footer"><p>Run to run the design changes completely; the security profile does not (slide 7)</p><p class="pnum"></p></div>
-<aside>Three runs of the identical prompt in Copilot, three completely different designs, and the same security profile each time. The one thing the runs share is a bug: saving a reading throws a client-side error after the request has succeeded, in all three apps, because the same framework idiom is used each time. The agent's own integration tests passed every time, because they exercised the API, not the page. A good reminder that a passing test suite written by the same agent proves less than it seems.</aside>
+<aside>These are my three Copilot runs with the identical prompt. Three completely different designs, and the same security profile each time. The one thing all three share is a bug: when you save a reading, the page shows an error even though the reading was saved, because of the same small mistake in the front-end code every time. Copilot's own tests passed every time, because they tested the API and never the page. A good reminder that a green test suite written by the same agent proves less than it looks.</aside>
 </section>

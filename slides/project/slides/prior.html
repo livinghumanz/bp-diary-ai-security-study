@@ -1,6 +1,6 @@
 <section id="prior" class="alt" data-transition="fade">
 <p class="eyebrow">Background</p>
-<h2>What prior studies found, and why generated code is insecure</h2>
+<h2>What earlier studies found, and why the code comes out insecure</h2>
 <table>
 <tr class="head"><th style="width:22%">Study</th><th style="width:40%">Setting</th><th>Finding</th></tr>
 <tr><td>Pearce et al. 2022</td><td>GitHub Copilot, 89 CWE scenarios, 1,689 programs</td><td>about 40 percent vulnerable</td></tr>
@@ -17,5 +17,5 @@
 <div class="card"><h3>Invisible failure</h3><p class="ctext">Insecure code runs and passes the demo. Nobody notices until a scanner or an attacker does.</p></div>
 </div>
 <div class="footer"><p>Full references on slide 13</p><p class="pnum"></p></div>
-<aside>Six studies, from the first Copilot audit to a 2026 paper on prompting. Two things to take from the table: the base rate of weaknesses is high across models and languages, and the two most recent studies disagree on whether prompting helps. Tony et al. found a clear effect for critique-and-improve prompting; Kharma et al. found no significant overall reduction. My first experiment sits exactly between them. The four cards explain why insecure code comes out: the model mirrors common code, the prompt does not ask for security, framework defaults are unsafe, and nothing fails visibly.</aside>
+<aside>Six studies, from the first Copilot audit in 2022 to a paper from this year on prompting. Two things I want you to take from the table. First, the base rate is high everywhere, whatever the model or language. Second, the two newest papers disagree on whether prompting helps: Tony found a clear effect with a critique-and-improve technique, Kharma found no significant reduction overall. My first experiment sits right between those two. The four cards are the usual explanations for why this happens: the model copies common code and common code is often insecure, nobody asks for security in the prompt, framework defaults are not secure, and insecure code still runs fine, so nobody notices.</aside>
 </section>

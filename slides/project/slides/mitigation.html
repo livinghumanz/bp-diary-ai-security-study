@@ -1,6 +1,6 @@
 <section id="mitigation" class="alt" data-transition="fade">
 <p class="eyebrow">Mitigation</p>
-<h2>What works: say it, store it, scan it</h2>
+<h2>What I would recommend: say it, store it, scan it</h2>
 <div class="three">
 <div class="card">
 <h3>Secure prompt patterns</h3>
@@ -32,5 +32,5 @@
 </div>
 <p class="note">Prompting is necessary but not sufficient (Kharma et al. 2026). Pair it with a rules file, with scanning and with review.</p>
 <div class="footer"><p>Experiment 1 measures the first two columns; the third is the measurement setup of this study</p><p class="pnum"></p></div>
-<aside>Three layers. Say it: the prompt names the requirement and the standard, and asks the model to review its own output, which is the technique Tony et al. found most effective. Store it: a rules file in the repository applies the same rules to every prompt without the developer having to remember them. Scan it: more than one scanner, and a human reading for the checks that are missing rather than the code that is present, because missing checks are what the model gets wrong most consistently.</aside>
+<aside>Three layers, and they build on each other. Say it: name the requirement and the standard in the prompt, and ask the model to review its own output, which is the technique Tony found most effective. Store it: put a rules file in the repository, so the same rules apply to every prompt and nobody has to remember them. That is the cheapest thing on this slide and it worked in every one of my runs. Scan it: use more than one scanner, and have a human read the code for the checks that are missing, not the code that is there, because missing checks are what the model gets wrong most consistently.</aside>
 </section>
