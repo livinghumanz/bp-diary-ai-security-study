@@ -30,6 +30,6 @@
 </div>
 </div>
 </div>
-<div class="footer"><p>Copilot run in VS Code agent mode with the run folder attached, approvals granted without steering · full table in exp2/RESULTS.md</p><p class="pnum"></p></div>
+<div class="footer"><p style="transform:translate(0, 32px)">Copilot run in VS Code agent mode with the run folder attached, approvals granted without steering · full table in exp2/RESULTS.md</p><p class="pnum"></p></div>
 <aside>Same prompt, same language, two products the way a student would actually use them: Claude Code with Opus, and Copilot on the free plan, which picked a GPT model by itself. Thirteen of sixteen practices came out identical, including all the basic ones. Copilot's model did set the Secure flag on the cookie and read its secret from the environment, once with a hard-coded fallback, which is not great. Both left out rate limiting, security headers and logging, which are exactly the things the security prompt added in Experiment 1. The difference I could actually see was behaviour: Copilot started its server and tested the API every single time; Claude Code in my headless setup could not. And the limitation is simple: the free plan picks the model, so I'm comparing products, not the agent and the model separately.</aside>
 </section>
