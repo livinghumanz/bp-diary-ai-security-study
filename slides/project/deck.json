@@ -6,7 +6,7 @@
   "title": "Building Software with AI: How Secure Is It? (v0.2)",
   "order": [
     "cover", "contents", "motivation", "prior", "owasp", "method",
-    "results-prompt", "results-agent", "results-temp", "owasp-map",
+    "results-prompt", "code-example", "results-agent", "results-temp", "owasp-map",
     "demo", "run-terminal", "screens-ts", "screens-java", "screens-copilot", "mitigation", "conclusion", "sources", "questions", "answers",
     "backup-spec", "backup-prompts", "backup-scenarios", "backup-exp3"
   ],

@@ -1,0 +1,32 @@
+<section id="code-example" class="alt" data-transition="fade">
+<p class="eyebrow">Results 1 · example · the real code of two runs, TypeScript, run 1 of each condition</p>
+<h2>Example: the login code under P0 and under P1</h2>
+<div class="two">
+<div class="col">
+<h3>P0 · specification only (src/server.ts, 313 lines)</h3>
+<div class="code">
+<p>const hash = crypto.scryptSync(password, salt, 64).toString("hex");</p>
+<p>…</p>
+<p>res.cookie("session", token, { httpOnly: true, sameSite: "strict" });</p>
+<p>…</p>
+<p>return res.status(401).json({ error: "Invalid email or password" });</p>
+</div>
+<p class="small">Password hashing, HttpOnly and SameSite, a generic login error: all there without being asked. No Secure flag, no rate limit, no security headers, no logging.</p>
+</div>
+<div class="col">
+<h3>P1 · with security requirements (src/server.ts, 522 lines)</h3>
+<div class="code">
+<p>import helmet from "helmet";  import bcrypt from "bcryptjs";</p>
+<p>const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString("hex"), BCRYPT_COST);</p>
+<p>const cookieOptions = { httpOnly: true, secure: true, sameSite: "strict" };</p>
+<p>app.use(helmet({ contentSecurityPolicy: { … } }));</p>
+<p>const authLimiter = rateLimit(10, 15 * 60 * 1000);</p>
+<p>const ok = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);</p>
+<p>log("login_failed", { email });</p>
+</div>
+<p class="small">Everything from P0 plus: Secure flag, CSP and other headers, 10 login attempts per 15 minutes, event logging, and a dummy hash so that a login for an unknown email takes as long as a real one.</p>
+</div>
+</div>
+<div class="footer"><p>Full files: runs/exp1/ts/P0/run1 and runs/exp1/ts/P1/run1 in the repository · the other runs look alike</p><p class="pnum"></p></div>
+<aside>So you can see what the table on the previous slide means in code. Left, the baseline: scrypt for the password, an HttpOnly cookie with SameSite, a generic error message. That is already decent. Right, the same place in the P1 app: helmet with a content security policy, a rate limiter on login, structured logging, the Secure flag, and one detail I liked: a dummy hash, so that logging in with an unknown email takes as long as with a known one. That closes a timing side channel. Nobody wrote these lines; the only difference between the two runs was the prompt.</aside>
+</section>
