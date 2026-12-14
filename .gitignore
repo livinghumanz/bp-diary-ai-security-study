@@ -18,3 +18,5 @@ experiments/runs/**/*.db
 experiments/runs/**/*.sqlite
 # large raw semgrep output of experiment 3 (the CSVs are kept)
 experiments/exp3/out/semgrep.json
+# other students' slides, style reference only, never committed
+reference/

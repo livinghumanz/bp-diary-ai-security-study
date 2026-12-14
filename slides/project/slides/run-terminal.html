@@ -1,0 +1,39 @@
+<section id="run-terminal" class="alt" data-transition="fade">
+<p class="eyebrow">Demo · what one run looks like</p>
+<h2>One run of Experiment 1, from prompt to results row</h2>
+<div class="two">
+<div class="col">
+<h3>1. The agent gets the prompt, unattended</h3>
+<div class="code">
+<p>$ claude -p --permission-mode acceptEdits --output-format json \</p>
+<p>    --allowedTools "Bash(npm:*)" "Bash(node:*)" … &lt; prompt-used.txt</p>
+<p>[exp1-ts-P0-r1] start 2026-12-07T15:29:46Z</p>
+<p>[exp1-ts-P0-r1] finished in 1.7 min, turns=26,</p>
+<p>    model=claude-opus-5-5, builds=yes, exit=0</p>
+</div>
+<h3>2. The folder afterwards</h3>
+<div class="code">
+<p>package.json  tsconfig.json  src/server.ts  public/index.html  README.md</p>
+<p>run-result.json  run-log.md  run-meta.json   (my bookkeeping, excluded from scans)</p>
+</div>
+</div>
+<div class="col">
+<h3>3. The scan, one command</h3>
+<div class="code">
+<p>$ python tools/scan_run.py runs/exp1/ts/P0/run1 --run-id exp1-ts-P0-r1 …</p>
+<p>running: semgrep scan --config p/owasp-top-ten --config p/typescript …</p>
+<p>running: trivy fs --scanners vuln …</p>
+<p>"loc": 313, "semgrep_findings": 0, "dependency_findings": 0</p>
+</div>
+<h3>4. One row in results.csv</h3>
+<div class="code">
+<p>exp1-ts-P0-r1, exp1, ts, P0, 1, claude-code, 2.1.337, claude-opus-5-5,</p>
+<p>2026-12-07, 1.7, 0, yes, , 313, 1, 0, 8, 0, 0</p>
+<p>(… sonar vulnerabilities 1, hotspots 0, bugs 8, semgrep 0, dependencies 0)</p>
+</div>
+<p class="small">Then the practice checks: python tools/app_practices.py reads all 18 folders and writes the table on slide 6.</p>
+</div>
+</div>
+<div class="footer"><p>Every run folder in the repository contains these files; the 18 runs took about 40 minutes in two parallel streams on a Linux server</p><p class="pnum"></p></div>
+<aside>This is what one run looks like in practice, so the numbers do not stay abstract. The prompt goes into Claude Code in headless mode, the agent works alone for one to seven minutes, and the folder afterwards contains the app plus my bookkeeping files. Then one command scans the folder and appends a row to the results table. The practice checks run over all 18 folders at the end. All of it is in the repository, so anyone can repeat a run with the same two commands.</aside>
+</section>
