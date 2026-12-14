@@ -1,0 +1,28 @@
+<section id="backup-sonar" data-transition="fade">
+<p class="eyebrow">Backup · analysing the repository with SonarQube Cloud</p>
+<h2>SonarQube Cloud on the public repository</h2>
+<div class="two">
+<div class="col">
+<h3>How it was set up</h3>
+<ol class="small">
+<li>Log in to sonarcloud.io with the GitHub account, allow the SonarQube Cloud app.</li>
+<li>Create an organisation on the free plan; the repository must be public.</li>
+<li>Analyze new project, pick bp-diary-ai-security-study, keep Automatic Analysis.</li>
+<li>Every push to main is analysed within minutes; the free plan includes the injection (taint) rules.</li>
+<li>Per-run numbers are read from the public web API (api/measures/component_tree, api/issues/search) and stored in results.csv.</li>
+</ol>
+<h3>What it reports for the whole repository</h3>
+<ul class="small">
+<li>16k lines of code, 231 issues, quality gate failed on 2 conditions.</li>
+<li>86 vulnerabilities: 49 in the Experiment 3 samples, 17 in the TypeScript apps of Experiment 1, 5 in the Copilot apps, the rest in my own scripts; 0 in any Java app.</li>
+<li>0 security hotspots; the 87 bugs are mostly accessibility checks on the HTML.</li>
+</ul>
+</div>
+<div class="col">
+<img src="/_blob/503e451e0d7382327dc83c708ecae6c2" alt="SonarQube Cloud overview page of the repository: quality gate failed, 231 issues, 16k lines of code" style="width:800px;height:481px;object-fit:contain;background:#FFFDF8;border:2px solid #D9D2C2;border-radius:8px">
+<p class="small">Overview page of the project, 14 December 2026.</p>
+</div>
+</div>
+<div class="footer"><p>sonarcloud.io/project/overview?id=livinghumanz_bp-diary-ai-security-study · github.com/livinghumanz/bp-diary-ai-security-study</p><p class="pnum"></p></div>
+<aside>Backup slide for anyone who wants to repeat the SonarQube part: five steps, what the project page shows, and the two links. The project is public, so the live analysis can be opened without an account.</aside>
+</section>

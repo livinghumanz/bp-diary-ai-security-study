@@ -8,7 +8,7 @@
     "cover", "contents", "motivation", "prior", "owasp", "method",
     "results-prompt", "code-example", "results-agent", "results-temp", "owasp-map",
     "demo", "run-terminal", "screens-ts", "screens-java", "screens-copilot", "mitigation", "conclusion", "sources", "questions", "answers",
-    "backup-spec", "backup-prompts", "backup-scenarios", "backup-exp3"
+    "backup-spec", "backup-prompts", "backup-scenarios", "backup-exp3", "backup-sonar"
   ],
   "sections": {
     "intro": {"description": "Why the security of AI-generated code matters and the three research questions", "start": "cover"},
