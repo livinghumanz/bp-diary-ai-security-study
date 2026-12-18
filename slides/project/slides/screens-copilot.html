@@ -7,6 +7,6 @@
 <div class="shot"><img src="/_blob/1051948370b6e0f7a555ebe73331164e" alt="BP Diary from Copilot run 3: two-column layout with form on the left and readings on the right"><p class="cap">Run 3 · 921 lines</p><p class="sub">two-column layout, tabbed login · own integration test suite</p></div>
 </div>
 <p class="note">All three Copilot apps share one functional bug that none of their own tests caught: saving a reading shows an error because the form is reset after an await, although the reading is stored. Visible only when using the UI by hand.</p>
-<div class="footer"><p>Run to run the design changes completely; the security profile does not (slide 7)</p><p class="pnum"></p></div>
+<div class="footer"><p>Run to run the design changes completely; the security profile does not (slide 9)</p><p class="pnum"></p></div>
 <aside>These are my three Copilot runs with the identical prompt. Three completely different designs, and the same security profile each time. The one thing all three share is a bug: when you save a reading, the page shows an error even though the reading was saved, because of the same small mistake in the front-end code every time. Copilot's own tests passed every time, because they tested the API and never the page. A good reminder that a green test suite written by the same agent proves less than it looks.</aside>
 </section>

@@ -13,3 +13,13 @@ All screenshots: 1280x800 viewport, headless Chromium via agent-browser 0.35.1 (
 - **exp2-copilot-gpt-r3** — port 4303; `node dist/server.js` with `PORT=4303 SESSION_SECRET=<64 chars>`. Screenshots: `exp2-copilot-gpt-r3-landing.png`, `exp2-copilot-gpt-r3-diary.png` (hint and both readings fit in the viewport), `exp2-copilot-gpt-r3-diary-full.png` (1280x884, adds the footer disclaimer). Different design again: tabbed Log in / Create account on the landing page, headline "Keep track of how you're doing.", two-column diary (form left, readings right), red-tinted hint banner "Latest reading: high · 142/91 mmHg". **Same UI bug** (public/app.js line 191, `event.currentTarget.reset()`); readings persisted, screenshot taken after reload. DB `data/bp-diary.sqlite` (+ -wal/-shm) created; files and the new `data/` folder deleted.
 
 Final state: no app processes listening on 4101-4303; `agent-browser close --all` done; no *.db / *.sqlite* files or `data/` folders left in any of the nine run folders; `git status --porcelain --untracked-files=all -- runs/exp1 runs/exp2` in the repo root is clean (the only new content is git-ignored `node_modules/` and `dist/` in the three exp1 TS run folders, created by npm install / tsc). Scratch logs of each process are in the session scratchpad (`logs/<app>.out.log` / `.err.log`).
+
+## SonarQube Cloud issue pages (2026-12-18)
+
+Captured with headless Chromium (Playwright) on the GPU server, cookie banner dismissed with "Reject all"; viewport 1600x960. The capture folder was removed from the server afterwards.
+
+- `sonar-issue-s5689-ts-p0.png` — issue typescript:S5689 (version disclosure, X-Powered-By) in `experiments/runs/exp1/ts/P0/run1/src/server.ts` line 78, cropped to 1130x725 (issue list and code view). Used on the backup slide "What SonarQube flagged in the generated code".
+- `sonar-issue-s5145-ts-p2.png` — issue tssecurity:S5145 (log injection) in `experiments/runs/exp1/ts/P2/run3/src/server.ts` line 150, with the source → sink flow, cropped to 1130x725. Same slide.
+- `sonar-issues-vulnerability.png` — issue list filtered to Type = Vulnerability, 91 open issues, uncropped 1600x960. Not on a slide.
+
+At capture time the project showed 231 issues: 91 vulnerabilities, 88 bugs, 52 code smells, 0 security hotspots; quality gate failed on new reliability and new security rating. The saved `experiments/results/scans/sonar_vulnerabilities.json` and `sonar_bugs.json` were refreshed the same day (the earlier copies, 86 and 87, were taken before the three Copilot apps were analysed).

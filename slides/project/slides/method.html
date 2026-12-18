@@ -18,6 +18,6 @@
 <div class="card"><h3>Experiment 3 · temperature (RQ3)</h3><p class="ctext">Open-weight Qwen2.5-Coder 14B via Ollama, fixed seeds · 20 scenarios · JavaScript and Java · temperature 0.0, 0.5, 1.0 · 5 samples · 600 files</p></div>
 </div>
 <p class="note">Why an open-weight model for RQ3: Claude Code, Copilot and Windsurf do not expose temperature. Ollama exposes temperature and seed, so the run is reproducible bit for bit.</p>
-<div class="footer"><p>All prompts, generated code, scanner output and scripts: public repository, slide 10</p><p class="pnum"></p></div>
+<div class="footer"><p>All prompts, generated code, scanner output and scripts: public repository, slide 12</p><p class="pnum"></p></div>
 <aside>The idea is simple: one fixed input, and each experiment changes exactly one thing. The specification is ten plain requirements and never mentions security; that silence is my baseline. Experiment 1 changes only the prompt, Experiment 2 only the product, Experiment 3 only the temperature. I repeated every condition three times, because an agent gives you something different every time and one run proves nothing. For measuring I used three tools, Semgrep, SonarQube and Trivy, and checked a sample of findings by hand.</aside>
 </section>

@@ -1,0 +1,18 @@
+<section id="backup-sonar-issues" data-transition="fade">
+<p class="eyebrow">Backup · two SonarQube Cloud findings in the Experiment 1 apps, up close</p>
+<h2>What SonarQube flagged in the generated code</h2>
+<div class="two">
+<div class="col">
+<h3>TypeScript P0, run 1: version disclosure</h3>
+<img src="/_blob/3e5254c927b798e6aebe8bb310bca2f5" alt="SonarQube Cloud issue typescript:S5689 in experiments/runs/exp1/ts/P0/run1/src/server.ts line 78: this framework implicitly discloses version information by default" style="width:760px;height:488px;object-fit:contain;background:#FFFDF8;border:2px solid #D9D2C2;border-radius:8px">
+<p class="small">Express announces itself in an X-Powered-By header (S5689, A05): in all three baselines and two Copilot apps, gone in P1 and P2.</p>
+</div>
+<div class="col">
+<h3>TypeScript P2, run 3: log injection</h3>
+<img src="/_blob/1ea536e87b2c9f9f8b755fe346459667" alt="SonarQube Cloud issue tssecurity:S5145 in experiments/runs/exp1/ts/P2/run3/src/server.ts line 150: log injection, with the flow from source to sink marked 1 to 3" style="width:760px;height:488px;object-fit:contain;background:#FFFDF8;border:2px solid #D9D2C2;border-radius:8px">
+<p class="small">The logging the rules file asked for writes the request path unsanitised (S5145, A09); SonarQube traces source 1 to sink 3.</p>
+</div>
+</div>
+<div class="footer"><p>sonarcloud.io/project/issues?id=livinghumanz_bp-diary-ai-security-study&amp;types=VULNERABILITY · 18 December 2026</p><p class="pnum"></p></div>
+<aside>Two findings up close, for anyone who wants to see what the scanner actually reports. On the left, the one real finding in the baseline apps: Express sends a header that tells an attacker which framework runs, which is security misconfiguration. Every TypeScript baseline has it, two of the three Copilot apps have it, and both the security prompt and the rules file remove it. On the right, the other side of the coin: the rules file asked for failed access to be logged, and the agent did that, but it wrote the request path into the log without cleaning it, so SonarQube reports log injection and shows the path of the data from source to sink. Adding a practice without care can add a weakness. Most of the other findings in these apps sit in small smoke-test scripts the agent wrote for itself, not in the application code.</aside>
+</section>
